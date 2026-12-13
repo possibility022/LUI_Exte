@@ -5,8 +5,8 @@
 ---@class Opt
 local Opt = select(2, ...)
 
----@type AceLocale.Localizations, LUI.Colors, AceDB-3.0
-local L, module, db = Opt:GetLUIModule("Colors")
+---@type AceLocale.Localizations, LUI.Colors
+local L, module = Opt:GetLUIModule("Colors")
 
 -- constants
 local SANCTUARY = _G.SANCTUARY_TERRITORY:sub(2, -2)  -- Remove parenthesis.

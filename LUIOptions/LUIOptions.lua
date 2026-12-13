@@ -37,7 +37,7 @@ local nextOrder = 1
 ---@class LUIOption : AceConfig.OptionsTable
 ---@field db? table @ The database table to use for this option's get/set functions.
 ---@field onlyIf? boolean @ SHould be written as a condition. If false, the option will not be added to the table.
-local LUIOptionMeta = {}
+local LUIOptionMeta = {} -- luacheck: ignore 211 (anchors the LUIOption type annotation)
 
 -- ####################################################################################################################
 -- ##### Utility Functions ############################################################################################

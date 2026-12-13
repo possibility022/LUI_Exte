@@ -32,7 +32,7 @@ local function GetVersionText()
         local version, build = GetBuildInfo()
         return format("%s - %s %s (%s)", GetAddOnMetadata("LUI", "Version"), LUI.IsForever and "Forever" or "Retail", version, build)
     end
-    local version, alpha, git = strsplit("-", LUI.curseVersion)
+    local version, alpha = strsplit("-", LUI.curseVersion)
     if not version then
         return format("%s: %s", GAME_VERSION_LABEL, GetAddOnMetadata("LUI", "Version"))
     elseif not alpha then

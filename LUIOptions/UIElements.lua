@@ -2,7 +2,7 @@
 local Opt = select(2, ...)
 
 ---@type AceLocale.Localizations, LUI.UIElements, AceDB-3.0
-local L, module, db = Opt:GetLUIModule("UI Elements")
+local _, module, db = Opt:GetLUIModule("UI Elements")
 if not module or not module.registered then return end
 
 local UIElements = Opt:CreateModuleOptions("UI Elements", module)
