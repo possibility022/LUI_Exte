@@ -246,7 +246,6 @@ local TEXTURE_SIZE_WIDTH = 33
 -- The clickable area is only 27x24.
 -- Wide buttons clickable area: 42x24.
 
-local WIDE_TEXTURE_CLICK_HEIGHT = 24
 local WIDE_TEXTURE_CLICK_WIDTH = 42
 local TEXTURE_CLICK_HEIGHT = 24
 local TEXTURE_CLICK_WIDTH = 27
