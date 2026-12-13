@@ -80,16 +80,15 @@ tests/run.sh               # everything
 tests/run.sh bags colors   # syntax + references + lint, but only the named tests
 ```
 
-Requirements: `lua5.1` (`sudo apt-get install lua5.1`) and, optionally, `luacheck` (`sudo apt-get install lua-check`).
+Requirements: `lua5.1` (`sudo apt-get install lua5.1`) and `luacheck` (`sudo apt-get install lua-check`).
 The script runs these stages:
 
 1. **Syntax.** `luac5.1 -p` on every tracked `.lua` file.
 2. **File references.** Every entry in the `.toc` files and in XML `<Script>`/`<Include>` tags must exist
    (`libs\` is skipped; the packager fetches it). The check is case-sensitive, which is stricter than Windows.
 3. **luacheck** (`.luacheckrc`). Reading WoW API globals is allowed; writing globals, unused variables and similar
-   are reported. This stage is advisory, because the existing code has 57 known warnings (mostly unused locals).
-   Don't add new ones: run `luacheck <changed files> -q --codes` and keep your files clean.
-   `LUACHECK_STRICT=1 tests/run.sh` makes any warning fail the run.
+   are reported. The code has no warnings, and any new warning fails the run. Fix it, or for a deliberate exception
+   add an inline `-- luacheck: ignore <code>` comment with the reason. Install luacheck so this stage isn't skipped.
 4. **Tests** in `tests/*.lua`. Each loads real LUI files into hand-written WoW fixtures, prints `... checks passed: N`,
    and raises an error on failure. `setup_profiles.lua` and `snippets.lua` need unmodified Ace3. The script clones it
    once into `~/.cache/lui-tests/ace3` (override with `ACE3_DIR`) and passes a flat copy as `arg[1]`.
