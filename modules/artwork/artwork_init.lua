@@ -9,7 +9,6 @@ local LUI = select(2, ...)
 ---@field db LUI.Artwork.DB
 local module = LUI:NewModule("Artwork", "AceHook-3.0")
 module.enableButton = true
-local db
 
 -- ####################################################################################################################
 -- ##### Default Settings #############################################################################################

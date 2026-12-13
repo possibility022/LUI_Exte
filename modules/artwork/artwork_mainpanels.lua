@@ -16,9 +16,6 @@ local module = LUI:GetModule("Artwork")
 local OLD_DIR = [[Interface\AddOns\LUI\media\templates\v3\]]
 local ANIM_DURATION = 0.5
 
--- constants
-local INFOPANEL_TEXTURE = "Interface\\AddOns\\LUI\\media\\textures\\infopanel"
-
 local db
 
 ---@type table<string, Frame>
