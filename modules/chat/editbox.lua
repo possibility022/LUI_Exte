@@ -13,7 +13,6 @@ local Chat = LUI:GetModule("Chat")
 local module = Chat:NewModule("EditBox", "LUIDevAPI", "AceHook-3.0")
 local Media = LibStub("LibSharedMedia-3.0")
 
-local L = LUI.L
 local db, history
 
 local DEFAULT_CHAT_FRAME = _G.DEFAULT_CHAT_FRAME
