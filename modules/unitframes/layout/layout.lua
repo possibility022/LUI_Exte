@@ -15,14 +15,11 @@ local Media = LibStub("LibSharedMedia-3.0")
 ---@class oUF
 local oUF = LUI.oUF
 
-local UnitPowerMax = _G.UnitPowerMax
 local UnitIsUnit, UnitIsGhost, UnitIsDead = _G.UnitIsUnit, _G.UnitIsGhost, _G.UnitIsDead
 local UnitIsPVP = _G.UnitIsPVP
 local UnitIsConnected, UnitIsAFK = _G.UnitIsConnected, _G.UnitIsAFK
 local UnitPowerType, GetUnitPowerBarTextureInfo = _G.UnitPowerType, _G.GetUnitPowerBarTextureInfo
-local UnitHasVehicleUI = _G.UnitHasVehicleUI
 local UnitClass, GetPVPTimer = _G.UnitClass, _G.GetPVPTimer
-local format = string.format
 local floor = math.floor
 
 local function GetUnitClassColor(unit)
@@ -466,7 +463,7 @@ local function PostUpdateHealthColor(health, unit, color)
 
 	-- Share native color lookups within this update only; never cache unit data
 	-- across events or inspect restricted color components.
-	local classColor, healthColor
+	local classColor, healthColor = nil, nil
 	classColor, healthColor = SetHealthTextColor(health, health.value, unit, classColor, healthColor)
 	classColor, healthColor = SetHealthTextColor(health, health.valuePercent, unit, classColor, healthColor)
 	classColor, healthColor = SetHealthTextColor(health, health.valueMissing, unit, classColor, healthColor)
@@ -606,7 +603,7 @@ local function PostUpdatePowerColor(power, unit)
 		if issecretvalue(typeR) or typeR ~= nil then r, g, b = typeR, typeG, typeB end
 	end
 
-	local classColor
+	local classColor = nil
 	classColor = SetPowerTextColor(power.value, unit, classColor, r, g, b)
 	classColor = SetPowerTextColor(power.valuePercent, unit, classColor, r, g, b)
 	SetPowerTextColor(power.valueMissing, unit, classColor, r, g, b)
@@ -2482,7 +2479,7 @@ module.funcs = {
 			-- needed for the options
 			from.V2Tex = V2Tex
 			if to then
-    			to._V2Tex = V2Tex
+				to._V2Tex = V2Tex
 			end
 
 			V2Tex.from = from

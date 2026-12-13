@@ -16,13 +16,11 @@ local oUF = LUI.oUF
 local MAX_BOSS_FRAMES = _G.MAX_BOSS_FRAMES
 
 local UnregisterStateDriver = _G.UnregisterStateDriver
-local GetNumSubgroupMembers = _G.GetNumSubgroupMembers
 local RegisterStateDriver = _G.RegisterStateDriver
 local GetNumGroupMembers = _G.GetNumGroupMembers
 local InCombatLockdown = _G.InCombatLockdown
 local IsAddOnLoaded = C_AddOns.IsAddOnLoaded
 local GetCVarBool = _G.GetCVarBool
-local UnitLevel = _G.UnitLevel
 local IsInRaid = _G.IsInRaid
 local SetCVar = _G.SetCVar
 
@@ -285,7 +283,6 @@ module.ToggleUnit = setmetatable({
 		if override then
 			local x = dbUnit.X / dbUnit.Scale
 			local y = dbUnit.Y / dbUnit.Scale
-			local frameHeight = GetFrameHeight(dbUnit)
 			local footprintHeight = GetFootprintHeight(dbUnit)
 			local verticalPadding = GetVerticalStackPadding(dbUnit)
 
@@ -504,7 +501,6 @@ module.ToggleUnit = setmetatable({
 								party:Show()
 							else
 								local numraid = GetNumGroupMembers()
-								local numparty = GetNumSubgroupMembers()
 								if dbUnit.ShowInRealParty and UnitInParty("player") then
 									if IsInRaid() then
 										party:Hide()
@@ -593,7 +589,6 @@ module.ToggleUnit = setmetatable({
 		if override then
 			local x = dbUnit.X / dbUnit.Scale
 			local y = dbUnit.Y / dbUnit.Scale
-			local frameHeight = GetFrameHeight(dbUnit)
 			local footprintHeight = GetFootprintHeight(dbUnit)
 			local verticalPadding = GetVerticalStackPadding(dbUnit)
 

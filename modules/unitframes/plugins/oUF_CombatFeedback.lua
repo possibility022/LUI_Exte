@@ -4,7 +4,6 @@ local oUF = ns.oUF or oUF
 assert(oUF, 'oUF CombatFeedback was unable to locate oUF install')
 
 local updateFrame, color
-local originalHeight = {}
 local feedback = {}
 
 local damage_format = "-%d"
@@ -162,7 +161,7 @@ local function addCombat(object)
 		return
 	end
 	-- store the original starting height
-	local font, fontHeight, fontFlags = object.CombatFeedbackText:GetFont()
+	local _, fontHeight = object.CombatFeedbackText:GetFont()
 	object.CombatFeedbackText.origHeight = fontHeight
 	object.CombatFeedbackText.maxAlpha = object.CombatFeedbackText.maxAlpha or maxAlpha
 	createUpdateFrame()
