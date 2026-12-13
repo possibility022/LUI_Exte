@@ -73,26 +73,30 @@ module.defaults = { profile = { ... } }   -- becomes an AceDB namespace via LUI:
 
 ## Testing
 
-There's no WoW client here, so the only automated check is the offline test suite. Each test loads real LUI files
-into hand-written fixtures. Run from the repository root with **Lua 5.1** (`sudo apt-get install lua5.1`):
+There's no WoW client here, so the automated checks are offline. Run them all before every commit:
 
 ```bash
-for t in tests/*.lua; do echo "== $t"; lua5.1 "$t" /tmp/ace3flat || break; done
+tests/run.sh               # everything
+tests/run.sh bags colors   # syntax + references + lint, but only the named tests
 ```
 
-Two tests (`setup_profiles.lua`, `snippets.lua`) take a flat directory of unmodified Ace3 files as `arg[1]`:
+Requirements: `lua5.1` (`sudo apt-get install lua5.1`) and, optionally, `luacheck` (`sudo apt-get install lua-check`).
+The script runs these stages:
 
-```bash
-git clone --depth 1 https://github.com/WoWUIDev/Ace3.git /tmp/ace3
-mkdir -p /tmp/ace3flat && cp /tmp/ace3/LibStub/LibStub.lua /tmp/ace3/CallbackHandler-1.0/CallbackHandler-1.0.lua \
-  /tmp/ace3/AceDB-3.0/AceDB-3.0.lua /tmp/ace3/AceSerializer-3.0/AceSerializer-3.0.lua /tmp/ace3flat/
-```
+1. **Syntax.** `luac5.1 -p` on every tracked `.lua` file.
+2. **File references.** Every entry in the `.toc` files and in XML `<Script>`/`<Include>` tags must exist
+   (`libs\` is skipped; the packager fetches it). The check is case-sensitive, which is stricter than Windows.
+3. **luacheck** (`.luacheckrc`). Reading WoW API globals is allowed; writing globals, unused variables and similar
+   are reported. This stage is advisory, because the existing code has 57 known warnings (mostly unused locals).
+   Don't add new ones: run `luacheck <changed files> -q --codes` and keep your files clean.
+   `LUACHECK_STRICT=1 tests/run.sh` makes any warning fail the run.
+4. **Tests** in `tests/*.lua`. Each loads real LUI files into hand-written WoW fixtures, prints `... checks passed: N`,
+   and raises an error on failure. `setup_profiles.lua` and `snippets.lua` need unmodified Ace3. The script clones it
+   once into `~/.cache/lui-tests/ace3` (override with `ACE3_DIR`) and passes a flat copy as `arg[1]`.
 
-The other tests ignore the argument. Each test prints `... checks passed: N` and raises an error on failure.
-When you fix a bug, add a check to the closest test file in the same style (`Check(condition, "why")`).
-
-Also check syntax for every changed Lua file (`luac5.1 -p file.lua`). The fixtures don't model C-side taint, so say
-which behavior still needs to be checked in the game client.
+When you fix a bug, add a check to the closest test file in the same style (`Check(condition, "why")`). A new test
+file in `tests/` is picked up automatically. The fixtures don't model C-side taint, secret values in real combat, or
+visuals, so say which behavior still needs to be checked in the game client.
 
 ## Conventions
 
