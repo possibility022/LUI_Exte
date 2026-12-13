@@ -11,7 +11,6 @@ local module = LUI:GetModule("Bags")
 local GetNumWatchedTokens = _G.GetNumWatchedTokens
 local GetMoneyString = _G.GetMoneyString
 local C_CurrencyInfo = C_CurrencyInfo
-local C_Container = C_Container
 local GetMoney = _G.GetMoney
 
 
