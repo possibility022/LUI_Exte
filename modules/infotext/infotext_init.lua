@@ -8,7 +8,6 @@
 
 ---@class LUIAddon
 local LUI = select(2, ...)
-local L = LUI.L
 
 ---@class LUI.Infotext: LUIModule, AceHook-3.0
 local module = LUI:NewModule("Infotext", "AceHook-3.0")
