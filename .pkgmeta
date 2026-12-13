@@ -57,6 +57,9 @@ license-output: docs/License.txt
 
 ignore:
   - tests
+  - AGENTS.md
+  - CLAUDE.md
+  - docs/dev
   - docs/.nojekyll
   - docs/README.md
   - docs/index.html
