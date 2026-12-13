@@ -97,6 +97,8 @@ which behavior still needs to be checked in the game client.
 ## Conventions
 
 - **Indentation:** tabs (most files). Keep the style of the file you edit.
+- **Line endings:** most files use LF, but some (e.g. `.pkgmeta`) use CRLF. Keep the existing endings; don't rewrite
+  whole files with a different line ending.
 - **Section banners:** `-- ####...` / `-- ##### Name ####...` blocks separate the parts of a file. Keep them.
 - **Commit messages:** `Area: imperative summary`, e.g. `Bags: preserve Blizzard interactions and native preferences`,
   `Unitframes: prevent duplicate Blizzard raid frames`, `Docs: ...`, `Core: ...`.
