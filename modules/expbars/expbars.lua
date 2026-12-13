@@ -471,7 +471,7 @@ local function GetVisibleTrackers()
 		if bar and bar:ShouldBeVisible() then
 			if not primary then
 				primary = bar
-			elseif not secondary then
+			else
 				secondary = bar
 				break
 			end
