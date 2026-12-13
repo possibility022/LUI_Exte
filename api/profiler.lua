@@ -17,7 +17,7 @@ LUI.Profiler = {}
 local module = LUI.Profiler
 
 -- Localize functions.
-local abs, collectgarbage, error, format, getmetatable, GetTime = math.abs, collectgarbage, error, format, getmetatable, GetTime
+local abs, collectgarbage, error, format, GetTime = math.abs, collectgarbage, error, format, GetTime
 local print, setmetatable, strfind, strlower, tsort, tostring, type, wipe = print, setmetatable, string.find, string.lower, table.sort, tostring, type, wipe
 local debugprofilestart, debugprofilestop = debugprofilestart, debugprofilestop
 

@@ -1,7 +1,6 @@
 ---@class LUIAddon
 local LUI = select(2, ...)
-local L = LUI.L
-local db, default
+local db
 
 -- Increase whenever there are changes that would require remediation
 -- Append every database migration in a new version block in ApplyUpdate.
@@ -23,7 +22,6 @@ LUI.PopupDialogs["LUI_DB_UPDATE"] = {
 
 function LUI:CheckUpdate()
 	db = LUI.db.profile
-	default = LUI.defaults.profile
 
 	if DB_VERSION > db.dbVersion then
 		LUI:ShowPopup("LUI_DB_UPDATE")
@@ -430,7 +428,6 @@ function LUI:ApplyUpdate(ver)
 				end
 			elseif db and modName == "Unitframes" then
 				local uf_mod = LUI:GetModule("Unitframes")
-				local uf_db = uf_mod.db.profile
 				for i, unitId in ipairs(uf_mod.units) do
 					-- Brute force method, due to the sheer size of settings in unitframes
 					local valueList = {"Height", "Width", "X", "Y", "BGMultiplier", "BGAlpha", "Size", "Spacing", "Num", "OffsetX", "OffsetY", "Thickness", "Alpha", "Left", "Right", "Top", "Bottom", "r", "g", "b", "a"}

@@ -7,7 +7,6 @@
 
 ---@class LUIAddon
 local LUI = select(2, ...)
-local L = LUI.L
 
 ---@class LUI.Colors : LUIModule
 local module = LUI:NewModule("Colors")

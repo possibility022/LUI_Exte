@@ -209,7 +209,7 @@ function LUI:Unkill(object, force)
 end
 
 local function scale(x)
-	local uiWidth, uiHeight = GetPhysicalScreenSize()
+	local _, uiHeight = GetPhysicalScreenSize()
 	local scaleUI = UIParent:GetEffectiveScale()
 	local mult = 768/uiHeight/scaleUI
 	LUI.mult = mult

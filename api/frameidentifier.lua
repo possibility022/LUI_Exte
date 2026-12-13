@@ -1,6 +1,6 @@
 ---@class LUIAddon
 local LUI = select(2, ...)
-local script = LUI:NewScript("FrameIdentifier")
+LUI:NewScript("FrameIdentifier")
 
 local GetMouseFoci = _G.GetMouseFoci
 

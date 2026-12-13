@@ -8,14 +8,7 @@
 local LUI = select(2, ...)
 
 local type, pairs = type, pairs
-local strmatch, tostring = strmatch, tostring
-local tinsert, tremove = tinsert, tremove
-local math, min, max = math, math.min, math.max
 local GetCVar = _G.GetCVar
-
--- Constants
-local MAX_AVG_ENTRIES = 10000
-local MS_PER_SECOND = 1000
 
 -- ####################################################################################################################
 -- ##### TexCoord Atlas API ###########################################################################################
