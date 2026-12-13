@@ -2,7 +2,7 @@
 # Run LUI's offline checks from any directory:
 #   1. Lua syntax of every tracked .lua file (luac5.1 -p)
 #   2. every file listed in the .toc files and in XML <Script>/<Include> tags exists
-#   3. luacheck (optional; advisory unless LUACHECK_STRICT=1)
+#   3. luacheck, if installed (any warning fails the run)
 #   4. the tests in tests/*.lua (Lua 5.1, no game client)
 #
 # Requirements: lua5.1 and luac5.1 (Debian/Ubuntu: apt-get install lua5.1), git.
@@ -62,18 +62,15 @@ done < <(git ls-files -z '*.xml' ':!:libs/*')
 echo "   $count references checked"
 
 # 3. Lint -----------------------------------------------------------------------------
-# Advisory by default: the existing code still has known warnings. Set
-# LUACHECK_STRICT=1 to fail on any warning (e.g. once the backlog is cleaned up).
+# Any luacheck warning fails the run. Silence a deliberate exception with an
+# inline `-- luacheck: ignore <code>` comment that explains why.
 echo "== luacheck"
 if command -v luacheck >/dev/null; then
 	if lint=$(luacheck . -q --codes --no-color 2>&1); then
 		echo "   no warnings"
-	elif [ "${LUACHECK_STRICT:-0}" = 1 ]; then
+	else
 		echo "$lint" | sed 's/^/   /'
 		fail "luacheck reported warnings"
-	else
-		echo "$lint" | grep -E '^Total:' | sed 's/^/   advisory: /'
-		echo "   details: luacheck . -q --codes"
 	fi
 else
 	echo "   skipped (luacheck not installed)"
