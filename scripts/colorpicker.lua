@@ -8,7 +8,6 @@ local script = LUI:NewScript("ColorPicker", "AceEvent-3.0")
 local EXTRA_HEIGHT = 25
 local TEXT_FRAME_OFFSET = 25
 
-local colorBuffer = {}
 local editingText
 
 local ColorPickerFrame = ColorPickerFrame --[[ @as ColorPickerFrameMixin ]]
