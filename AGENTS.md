@@ -102,6 +102,8 @@ which behavior still needs to be checked in the game client.
 - **Section banners:** `-- ####...` / `-- ##### Name ####...` blocks separate the parts of a file. Keep them.
 - **Commit messages:** `Area: imperative summary`, e.g. `Bags: preserve Blizzard interactions and native preferences`,
   `Unitframes: prevent duplicate Blizzard raid frames`, `Docs: ...`, `Core: ...`.
+- **Commit size:** commit often and keep commits small: one logical change per commit. Don't bundle a whole task
+  into one large commit.
 - **Changelog:** user-visible changes get a line in `CHANGELOG.md` under the current alpha, in the format
   `- Area: Past-tense sentence.` Write it for players, not developers.
 - **Branches / PRs:** upstream is `FireSiku/LUI`, default branch `master`. Work on a topic branch
