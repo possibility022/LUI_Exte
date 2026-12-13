@@ -16,7 +16,6 @@ local db
 local TooltipDataProcessor = _G.TooltipDataProcessor
 local GameTooltipStatusBar = _G.GameTooltipStatusBar
 local BreakUpLargeNumbers = _G.BreakUpLargeNumbers
-local GetItemQualityColor = C_Item.GetItemQualityColor
 local UnitTokenFromGUID = _G.UnitTokenFromGUID
 local InCombatLockdown = _G.InCombatLockdown
 local UnitHasVehicleUI = _G.UnitHasVehicleUI
@@ -25,7 +24,6 @@ local UnitHealthMax = _G.UnitHealthMax
 local UnitIsPlayer = _G.UnitIsPlayer
 local UnitIsInMyGuild = _G.UnitIsInMyGuild
 local UnitReaction = _G.UnitReaction
-local GetItemInfo = C_Item.GetItemInfo
 local UnitIsGhost = _G.UnitIsGhost
 local UnitPVPName = _G.UnitPVPName
 local UnitExists = _G.UnitExists
