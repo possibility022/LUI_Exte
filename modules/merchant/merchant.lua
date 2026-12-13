@@ -285,7 +285,7 @@ function module:AutoStock()
 		local id = self:GetItemID(GetMerchantItemLink(i))
 
 		-- Check item is in list.
-		local count = 0
+		local count
 		if merchantInfo and merchantInfo.isPurchasable and not merchantInfo.hasExtendedCost and merchantInfo.stackCount > 0 and id and db.AutoStock.List[id] then
 			local name = merchantInfo.name or tostring(id)
 			local price = merchantInfo.price
