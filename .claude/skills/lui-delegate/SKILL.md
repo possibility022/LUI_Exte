@@ -7,6 +7,8 @@ description: How to pick the model/effort for a sub-agent and how to write its b
 
 Main conversation: scope, assembling results, verification, talking to the user. Sub-agents do implementation, research and test runs. Do not run diverging tasks touching the same files in parallel.
 
+Exception: small fixes (a color, a spacing value, one constant or line, an obvious one-file bug) are done directly in the main conversation with the Edit tool, followed by tests and deploy. Delegate anything that spans several files, adds new logic, needs non-trivial tests or needs research.
+
 | Task | model | effort |
 |---|---|---|
 | Simple search, reading files, mechanical changes | `haiku` | `low` |
