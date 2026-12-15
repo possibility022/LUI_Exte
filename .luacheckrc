@@ -6,6 +6,7 @@ std = "lua51"
 max_line_length = false
 exclude_files = {
 	"libs/",
+	".claude/worktrees/", -- agent worktrees are separate checkouts
 	"api/oUF13/",   -- embedded upstream oUF, kept unmodified
 	"api/emmy/",    -- LuaLS annotation stubs, never loaded by the client
 	"tests/",       -- fixtures define WoW globals on purpose
