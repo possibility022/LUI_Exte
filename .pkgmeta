@@ -59,6 +59,7 @@ ignore:
   - tests
   - AGENTS.md
   - CLAUDE.md
+  - .claude
   - docs/dev
   - docs/.nojekyll
   - docs/README.md
