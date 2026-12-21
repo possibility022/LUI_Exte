@@ -121,7 +121,7 @@ module.defaults.profile.partytarget = {
 				},
 				NameText = {
 					Enable = true,
-					Font = "Prototype",
+					Font = "NotoSans-SCB",
 					OffsetX = 5,
 					OffsetY = 1,
 					Outline = "",
@@ -141,7 +141,7 @@ module.defaults.profile.partytarget = {
 				},
 				TimeText = {
 					Enable = true,
-					Font = "Prototype",
+					Font = "NotoSans-SCB",
 					OffsetX = -5,
 					OffsetY = 1,
 					Outline = "",
@@ -167,7 +167,7 @@ module.defaults.profile.partytarget = {
 				ColorNameByClass = false,
 				Length = "Short",
 				Enable = true,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Name",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
@@ -182,7 +182,7 @@ module.defaults.profile.partytarget = {
 			HealthText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Absolut Short",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
@@ -197,7 +197,7 @@ module.defaults.profile.partytarget = {
 			PowerText = {
 				Color = "By Class",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Absolut Short",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
@@ -212,7 +212,7 @@ module.defaults.profile.partytarget = {
 			HealthPercentText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "CENTER",
@@ -226,7 +226,7 @@ module.defaults.profile.partytarget = {
 			PowerPercentText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "CENTER",
@@ -240,7 +240,7 @@ module.defaults.profile.partytarget = {
 			HealthMissingText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "RIGHT",
@@ -254,7 +254,7 @@ module.defaults.profile.partytarget = {
 			PowerMissingText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "RIGHT",

@@ -74,13 +74,6 @@ LUI[LUI.playerClass] = true
 LUI.profileName = format("%s - %s", LUI.playerName, LUI.playerRealm)
 
 -- REGISTER FONTS
-Media:Register("font", "vibrocen", [[Interface\Addons\LUI\media\fonts\vibrocen.ttf]])
-Media:Register("font", "vibroceb", [[Interface\Addons\LUI\media\fonts\vibroceb.ttf]])
-Media:Register("font", "Prototype", [[Interface\Addons\LUI\media\fonts\prototype.ttf]])
-Media:Register("font", "neuropol", [[Interface\AddOns\LUI\media\fonts\neuropol.ttf]])
-Media:Register("font", "AvantGarde_LT_Medium", [[Interface\AddOns\LUI\media\fonts\AvantGarde_LT_Medium.ttf]])
-Media:Register("font", "Arial Narrow", [[Interface\AddOns\LUI\media\fonts\ARIALN.TTF]])
-Media:Register("font", "Pepsi", [[Interface\AddOns\LUI\media\fonts\pepsi.ttf]])
 Media:Register("font", "NotoSans-SCB", [[Interface\AddOns\LUI\media\fonts\NotoSans-SemiCondensedBold.ttf]])
 
 -- REGISTER BORDERS
@@ -133,7 +126,7 @@ LUI.defaults = {
 			AutoInviteKeyword = "",
 			BlizzFrameScale = 1,
 			ModuleMessages = true,
-			DamageFont = "neuropol",
+			DamageFont = "NotoSans-SCB",
 			DamageFontOutline = "",
 			DamageFontSize = 25,
 			DamageFontSizeCrit = 34,

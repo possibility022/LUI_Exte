@@ -125,7 +125,7 @@ module.defaults.profile.boss = {
 				},
 				NameText = {
 					Enable = true,
-					Font = "Prototype",
+					Font = "NotoSans-SCB",
 					OffsetX = 5,
 					OffsetY = 1,
 					Outline = "",
@@ -145,7 +145,7 @@ module.defaults.profile.boss = {
 				},
 				TimeText = {
 					Enable = true,
-					Font = "Prototype",
+					Font = "NotoSans-SCB",
 					OffsetX = -5,
 					OffsetY = 1,
 					Outline = "",
@@ -171,7 +171,7 @@ module.defaults.profile.boss = {
 				ColorNameByClass = false,
 				Length = "Short",
 				Enable = true,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Name",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
@@ -186,7 +186,7 @@ module.defaults.profile.boss = {
 			HealthText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Absolut Short",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
@@ -201,7 +201,7 @@ module.defaults.profile.boss = {
 			PowerText = {
 				Color = "By Class",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Absolut Short",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
@@ -216,7 +216,7 @@ module.defaults.profile.boss = {
 			HealthPercentText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "CENTER",
@@ -230,7 +230,7 @@ module.defaults.profile.boss = {
 			PowerPercentText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "CENTER",
@@ -244,7 +244,7 @@ module.defaults.profile.boss = {
 			HealthMissingText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "RIGHT",
@@ -258,7 +258,7 @@ module.defaults.profile.boss = {
 			PowerMissingText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "RIGHT",

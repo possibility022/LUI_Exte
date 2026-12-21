@@ -8,7 +8,7 @@ module.defaults.profile.Settings = {
 			ShowV2ArenaTextures = true,
 			ShowV2BossTextures = true,
 			HideBlizzRaid = false,
-			AuratimerFont = "Prototype",
+			AuratimerFont = "NotoSans-SCB",
 			AuratimerSize = 12,
 			AuratimerFlag = "OUTLINE",
 		}

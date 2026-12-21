@@ -122,7 +122,7 @@ module.defaults.profile.pettarget = {
 				},
 				NameText = {
 					Enable = true,
-					Font = "Prototype",
+					Font = "NotoSans-SCB",
 					OffsetX = 5,
 					OffsetY = 1,
 					Outline = "",
@@ -142,7 +142,7 @@ module.defaults.profile.pettarget = {
 				},
 				TimeText = {
 					Enable = true,
-					Font = "Prototype",
+					Font = "NotoSans-SCB",
 					OffsetX = -5,
 					OffsetY = 1,
 					Outline = "",
@@ -168,7 +168,7 @@ module.defaults.profile.pettarget = {
 				ColorNameByClass = false,
 				Length = "Short",
 				Enable = true,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Name",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
@@ -183,7 +183,7 @@ module.defaults.profile.pettarget = {
 			HealthText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Absolut Short",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
@@ -198,7 +198,7 @@ module.defaults.profile.pettarget = {
 			PowerText = {
 				Color = "By Class",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Absolut Short",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
@@ -213,7 +213,7 @@ module.defaults.profile.pettarget = {
 			HealthPercentText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "CENTER",
@@ -227,7 +227,7 @@ module.defaults.profile.pettarget = {
 			PowerPercentText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "CENTER",
@@ -241,7 +241,7 @@ module.defaults.profile.pettarget = {
 			HealthMissingText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "RIGHT",
@@ -255,7 +255,7 @@ module.defaults.profile.pettarget = {
 			PowerMissingText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "RIGHT",

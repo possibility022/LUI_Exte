@@ -128,7 +128,7 @@ module.defaults.profile.focus = {
 				},
 				NameText = {
 					Enable = true,
-					Font = "Prototype",
+					Font = "NotoSans-SCB",
 					OffsetX = 5,
 					OffsetY = 1,
 					Outline = "",
@@ -148,7 +148,7 @@ module.defaults.profile.focus = {
 				},
 				TimeText = {
 					Enable = true,
-					Font = "Prototype",
+					Font = "NotoSans-SCB",
 					OffsetX = -5,
 					OffsetY = 1,
 					Outline = "",
@@ -174,7 +174,7 @@ module.defaults.profile.focus = {
 				ColorNameByClass = false,
 				Length = "Medium",
 				Enable = true,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Name",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
@@ -189,7 +189,7 @@ module.defaults.profile.focus = {
 			HealthText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Absolut Short",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
@@ -204,7 +204,7 @@ module.defaults.profile.focus = {
 			PowerText = {
 				Color = "By Class",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Absolut Short",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
@@ -219,7 +219,7 @@ module.defaults.profile.focus = {
 			HealthPercentText = {
 				Color = "Individual",
 				Enable = true,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "RIGHT",
@@ -233,7 +233,7 @@ module.defaults.profile.focus = {
 			PowerPercentText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "CENTER",
@@ -247,7 +247,7 @@ module.defaults.profile.focus = {
 			HealthMissingText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "RIGHT",
@@ -261,7 +261,7 @@ module.defaults.profile.focus = {
 			PowerMissingText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "RIGHT",
@@ -275,7 +275,7 @@ module.defaults.profile.focus = {
 			},
 			CombatFeedback = {
 				Enable = false,
-				Font = "vibrocen",
+				Font = "NotoSans-SCB",
 				MaxAlpha = 0.6,
 				Outline = "OUTLINE",
 				Point = "CENTER",

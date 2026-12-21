@@ -134,7 +134,7 @@ module.defaults.profile.target = {
 				},
 				NameText = {
 					Enable = true,
-					Font = "Prototype",
+					Font = "NotoSans-SCB",
 					OffsetX = 5,
 					OffsetY = 1,
 					Outline = "",
@@ -154,7 +154,7 @@ module.defaults.profile.target = {
 				},
 				TimeText = {
 					Enable = true,
-					Font = "Prototype",
+					Font = "NotoSans-SCB",
 					OffsetX = -5,
 					OffsetY = 1,
 					Outline = "",
@@ -180,7 +180,7 @@ module.defaults.profile.target = {
 				ColorNameByClass = true,
 				Length = "Medium",
 				Enable = true,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Level + Name",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
@@ -195,7 +195,7 @@ module.defaults.profile.target = {
 			HealthText = {
 				Color = "Individual",
 				Enable = true,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Standard",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
@@ -210,7 +210,7 @@ module.defaults.profile.target = {
 			PowerText = {
 				Color = "By Class",
 				Enable = true,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Standard",
 				IndividualColor = { r = 0, g = 0, b = 0 },
 				Outline = "",
@@ -225,7 +225,7 @@ module.defaults.profile.target = {
 			HealthPercentText = {
 				Color = "Individual",
 				Enable = true,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "CENTER",
@@ -239,7 +239,7 @@ module.defaults.profile.target = {
 			PowerPercentText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "CENTER",
@@ -253,7 +253,7 @@ module.defaults.profile.target = {
 			HealthMissingText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "RIGHT",
@@ -267,7 +267,7 @@ module.defaults.profile.target = {
 			PowerMissingText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "RIGHT",
@@ -281,7 +281,7 @@ module.defaults.profile.target = {
 			},
 			CombatFeedback = {
 				Enable = false,
-				Font = "vibrocen",
+				Font = "NotoSans-SCB",
 				MaxAlpha = 0.6,
 				Outline = "OUTLINE",
 				Point = "CENTER",

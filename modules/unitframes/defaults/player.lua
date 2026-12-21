@@ -135,7 +135,7 @@ module.defaults.profile.player = {
 				},
 				NameText = {
 					Enable = true,
-					Font = "Prototype",
+					Font = "NotoSans-SCB",
 					OffsetX = 5,
 					OffsetY = 1,
 					Outline = "",
@@ -155,7 +155,7 @@ module.defaults.profile.player = {
 				},
 				TimeText = {
 					Enable = true,
-					Font = "Prototype",
+					Font = "NotoSans-SCB",
 					OffsetX = -5,
 					OffsetY = 1,
 					Outline = "",
@@ -183,7 +183,7 @@ module.defaults.profile.player = {
 				ColorNameByClass = true,
 				Length = "Medium",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Level + Name",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
@@ -197,7 +197,7 @@ module.defaults.profile.player = {
 			},
 			RaidGroupText = {
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "BOTTOM",
@@ -209,7 +209,7 @@ module.defaults.profile.player = {
 			HealthText = {
 				Color = "Individual",
 				Enable = true,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Standard",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
@@ -224,7 +224,7 @@ module.defaults.profile.player = {
 			PowerText = {
 				Color = "By Class",
 				Enable = true,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Standard",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
@@ -239,7 +239,7 @@ module.defaults.profile.player = {
 			HealthPercentText = {
 				Color = "Individual",
 				Enable = true,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "CENTER",
@@ -253,7 +253,7 @@ module.defaults.profile.player = {
 			PowerPercentText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "CENTER",
@@ -267,7 +267,7 @@ module.defaults.profile.player = {
 			HealthMissingText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "BOTTOMRIGHT",
@@ -281,7 +281,7 @@ module.defaults.profile.player = {
 			PowerMissingText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "RIGHT",
@@ -303,7 +303,7 @@ module.defaults.profile.player = {
 			PvPText = {
 				Color = { r = 1, g = 0.1, b = 0.1 },
 				Enable = true,
-				Font = "vibroceb",
+				Font = "NotoSans-SCB",
 				Outline = "",
 				Size = 12,
 				X = 20,
@@ -311,7 +311,7 @@ module.defaults.profile.player = {
 			},
 			CombatFeedback = {
 				Enable = false,
-				Font = "vibrocen",
+				Font = "NotoSans-SCB",
 				MaxAlpha = 0.6,
 				Outline = "OUTLINE",
 				Point = "CENTER",
@@ -389,7 +389,7 @@ module.defaults.profile.player = {
 			},
 			AdditionalPowerText = {
 				Enable = true,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Outline = "",
 				Size = 14,
 				X = 0,
@@ -404,7 +404,7 @@ module.defaults.profile.player = {
 			AlternativePowerText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Standard",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",

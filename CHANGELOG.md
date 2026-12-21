@@ -35,6 +35,7 @@
 - Bags: Restored Retail bank artwork and slot positions without reinitializing Blizzard item buttons, and kept bag-slot tooltips and configured item-count colors up to date.
 - Chat: Fixed errors when opening temporary whisper conversations and applied chat styling to the new window.
 - Tooltip: Removed Blizzard's right-click instruction from unit tooltips after native tooltip updates.
+- Core: Removed all bundled fonts except Noto Sans for licensing reasons and made it the default; settings that still name a removed font show the game's default font until another one is chosen.
 
 ---
 

@@ -442,7 +442,7 @@ function module:SetRaidMenu()
 	RaidMenu_Border.Texture:SetVertexColor(micro_r, micro_g, micro_b, 1)
 
 	local Infotext = LUI:GetModule("Infotext", true)
-	local font = Infotext and Infotext.db.profile.Fonts.Infotext or {Name = "vibroceb", Size = 12, Flag = ""}
+	local font = Infotext and Infotext.db.profile.Fonts.Infotext or {Name = "NotoSans-SCB", Size = 12, Flag = ""}
 	local color = Infotext and Infotext.db.profile.Clock.Color or {r = 1, g = 1, b = 1, a = 1}
 	RaidMenu_Header = RaidMenu:CreateFontString("RaidMenu_Header", "OVERLAY")
 	RaidMenu_Header:SetFont(Media:Fetch("font", font.Name), LUI:Scale(20), "THICKOUTLINE")

@@ -266,7 +266,7 @@ function module:OnInitialize()
 				}
 			end
 			defaults.AbsorbText = {
-				Enable = false, Font = "Prototype", Size = 12, Outline = "OUTLINE",
+				Enable = false, Font = "NotoSans-SCB", Size = 12, Outline = "OUTLINE",
 				Color = "Individual", IndividualColor = {r = 0.5, g = 1, b = 0.5},
 				Point = "CENTER", RelativePoint = "CENTER", X = 0, Y = 0,
 				ShortValue = true, ShowEmpty = false, Prefix = "Absorb: ", Opacity = 1,

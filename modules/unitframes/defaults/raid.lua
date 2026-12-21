@@ -15,7 +15,7 @@ module.defaults.profile.raid = {
 			GroupPadding = 4,
 			GroupLabel = {
 				Enable = true,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Size = 12,
 				Outline = "",
 				Color = { r = 1, g = 1, b = 1 },
@@ -139,7 +139,7 @@ module.defaults.profile.raid = {
 				},
 				NameText = {
 					Enable = true,
-					Font = "Prototype",
+					Font = "NotoSans-SCB",
 					OffsetX = 5,
 					OffsetY = 1,
 					Outline = "",
@@ -159,7 +159,7 @@ module.defaults.profile.raid = {
 				},
 				TimeText = {
 					Enable = true,
-					Font = "Prototype",
+					Font = "NotoSans-SCB",
 					OffsetX = -5,
 					OffsetY = 1,
 					Outline = "",
@@ -186,7 +186,7 @@ module.defaults.profile.raid = {
 				ColorNameByClass = true,
 				Length = "Medium",
 				Enable = true,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Name",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
@@ -201,7 +201,7 @@ module.defaults.profile.raid = {
 			HealthText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Absolut Short",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
@@ -216,7 +216,7 @@ module.defaults.profile.raid = {
 			PowerText = {
 				Color = "By Class",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				Format = "Standard Short",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
@@ -231,7 +231,7 @@ module.defaults.profile.raid = {
 			HealthPercentText = {
 				Color = "By Class",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "CENTER",
@@ -245,7 +245,7 @@ module.defaults.profile.raid = {
 			PowerPercentText = {
 				Color = "By Class",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "CENTER",
@@ -259,7 +259,7 @@ module.defaults.profile.raid = {
 			HealthMissingText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "RIGHT",
@@ -273,7 +273,7 @@ module.defaults.profile.raid = {
 			PowerMissingText = {
 				Color = "Individual",
 				Enable = false,
-				Font = "Prototype",
+				Font = "NotoSans-SCB",
 				IndividualColor = { r = 1, g = 1, b = 1 },
 				Outline = "",
 				Point = "RIGHT",
