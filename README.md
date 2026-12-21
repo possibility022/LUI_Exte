@@ -1,5 +1,11 @@
 # LUI — Next Generation World of Warcraft User Interface
 
+> **This is a modified version of LUI.** This fork of [FireSiku/LUI](https://github.com/FireSiku/LUI) is maintained by
+> [possibility022](https://github.com/possibility022/LUI_Exte) and has been changed since December 2026. It is not an
+> official LUI release, so please report problems with it here, not to the original authors. It is distributed under the
+> GNU General Public License v3.0, the same licence as the original, without any warranty.
+> Third-party libraries and media keep their own licences.
+
 LUI is a complete and highly configurable user-interface replacement for **World of Warcraft Retail**. It combines LUI's distinctive artwork with integrated unit frames, information displays, a minimap, a micro menu, utility modules, and an extensive in-game options panel.
 
 The current Retail build has been modernized for the latest Blizzard UI systems while preserving the appearance, layouts, and configuration freedom that long-time LUI users expect.
@@ -18,16 +24,12 @@ The current Retail build has been modernized for the latest Blizzard UI systems 
 
 ## Installation
 
-### CurseForge app
-
-Install or update **LUI Core** through the CurseForge app. The app installs `LUI`, `LUIOptions` and the optional `LUIDiagnostics` addon. Diagnostics is loaded on demand and recording is off by default.
-
-### Manual installation
+This fork is installed by hand. **LUI Core** in the CurseForge app is the original addon, and updating it there overwrites this version. The source code does not include the libraries in `libs/`, so keep the ones from an installed LUI release.
 
 1. Exit World of Warcraft completely.
 2. Back up your `WTF` folder if you want an additional copy of your settings.
-3. Delete the existing `Interface/AddOns/LUI`, `Interface/AddOns/LUIOptions` and, if present, `Interface/AddOns/LUIDiagnostics` addon folders.
-4. Extract the new `LUI`, `LUIOptions` and `LUIDiagnostics` folders into `World of Warcraft/_retail_/Interface/AddOns`, next to each other.
+3. Move `Interface/AddOns/LUI/libs` aside, then delete the existing `Interface/AddOns/LUI`, `Interface/AddOns/LUIOptions` and, if present, `Interface/AddOns/LUIDiagnostics` addon folders.
+4. Copy this repository into `World of Warcraft/_retail_/Interface/AddOns/LUI`, move its `LUIOptions` and `LUIDiagnostics` folders up next to `LUI`, and put `libs` back into `LUI`.
 5. Start World of Warcraft and enable LUI and LUIOptions. Keep LUIDiagnostics enabled in the AddOns list if you want to use its guided diagnostic window; recording is activated separately inside the window.
 
 **Do not merge a new release into old LUI addon folders.** A clean replacement prevents obsolete files from older versions from being loaded. Removing the addon folders does not remove your profiles; those are stored separately in the account's `WTF` folder.
@@ -75,8 +77,9 @@ The current Retail modernization was rebuilt and coordinated by **Pahn** to help
 
 ## Source, issues, and support
 
-- Source code: [FireSiku/LUI on GitHub](https://github.com/FireSiku/LUI)
-- Bug reports: use the repository's [GitHub issue tracker](https://github.com/FireSiku/LUI/issues)
+- Source code: [possibility022/LUI_Exte on GitHub](https://github.com/possibility022/LUI_Exte)
+- Bug reports: use this fork's [GitHub issue tracker](https://github.com/possibility022/LUI_Exte/issues)
+- Original project: [FireSiku/LUI](https://github.com/FireSiku/LUI)
 
 When reporting a problem, please include the complete error message, the frame or option being used, steps to reproduce it, and a screenshot when the problem is visual.
 

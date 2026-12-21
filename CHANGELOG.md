@@ -3,6 +3,7 @@
 ## Changes since last update
 
 - Infotext: Added WoW version labels and available Forever rulesets to the Friends list.
+- Core: Pointed the in-game changelog and bug report links to this fork.
 - Core: Updated Retail interface versions for patch 12.1.7.
 - UIElements: Kept the Retail LFG queue eye under Blizzard Edit Mode control to prevent conflicting position updates.
 - Unitframes: Prevented duplicate Blizzard raid frames by using oUF's existing Blizzard-frame suppression for the LUI raid layout.

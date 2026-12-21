@@ -109,7 +109,8 @@ visuals, so say which behavior still needs to be checked in the game client.
   into one large commit.
 - **Changelog:** user-visible changes get a line in `CHANGELOG.md` under the current alpha, in the format
   `- Area: Past-tense sentence.` Write it for players, not developers.
-- **Branches / PRs:** upstream is `FireSiku/LUI`, default branch `master`. Work on a topic branch
-  (`fix/...`, `feature/...`, `docs/...`) and keep PRs focused on one area.
+- **Branches / PRs:** this repository is the fork `possibility022/LUI_Exte`, default branch `master`. The original
+  project, `FireSiku/LUI`, is not tracked: don't add it as a remote or open PRs or issues there unless asked. Work on a
+  topic branch (`fix/...`, `feature/...`, `docs/...`) and keep PRs focused on one area.
 - **Licence:** GPLv3. Don't copy code from projects with incompatible licences.
 - Developer docs and agent files (`AGENTS.md`, `CLAUDE.md`, `docs/dev/`) are excluded from the release package in `.pkgmeta`.

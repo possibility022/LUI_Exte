@@ -121,8 +121,8 @@ client load behavior and error capture must be checked in game before release.
 
 Reference interfaces inspected:
 
-- LUI core: https://github.com/FireSiku/LUI/blob/master/LUI.lua
-- LUI packaging: https://github.com/FireSiku/LUI/blob/master/.pkgmeta
+- LUI core: https://github.com/possibility022/LUI_Exte/blob/master/LUI.lua
+- LUI packaging: https://github.com/possibility022/LUI_Exte/blob/master/.pkgmeta
 - Current BugGrabber: https://repos.wowace.com/wow/bug-grabber/trunk/BugGrabber.lua
 - Legacy callback API: https://github.com/Beast-Masters-addons/BugGrabber/blob/master/BugGrabber.lua
 
