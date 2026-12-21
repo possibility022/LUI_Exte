@@ -12,8 +12,8 @@ local lui = {db = {global = {}}, Print = function() end}
 function lui:IterateModules()
 	return pairs({Artwork = {IsEnabled = function() return true end}})
 end
-local addons = {"LUI", "DandersFrames"}
-local versions = {LUI = "v2611", DandersFrames = "fixture-version"}
+local addons = {"LUI_Exte", "DandersFrames"}
+local versions = {LUI_Exte = "v2611", DandersFrames = "fixture-version"}
 local env = setmetatable({
 	LUI = lui, WOW_PROJECT_ID = 1,
 	issecretvalue = function(value) return value == secret end,
@@ -47,13 +47,13 @@ local function Load(path, addon, namespace)
 	setfenv(assert(loadfile(path)), env)(addon, namespace)
 end
 
-Load("api/diagnostics.lua", "LUI", lui)
+Load("api/diagnostics.lua", "LUI_Exte", lui)
 lui:RecordAddonSetup("Grid2", "STARTED")
 Check(state.loadCalls == 0 and env.LUIDiagnosticsDB == nil,
 	"setup breadcrumbs must not load the recorder or create a database")
 
 local diagnostics = {}
-Load("LUIDiagnostics/Core.lua", "LUIDiagnostics", diagnostics)
+Load("LUI_Exte_Diagnostics/Core.lua", "LUI_Exte_Diagnostics", diagnostics)
 lui:RecordAddonSetup("Grid2", "STARTED")
 Check(env.LUIDiagnosticsDB == nil and next(frames[1].events) == nil,
 	"a loaded but disabled recorder must not collect setup events or register listeners")
@@ -73,6 +73,8 @@ Check(#error.before == 2 and error.before[2]:find("ADDON_SETUP_STARTED Grid2", 1
 	"the error report must retain the setup that was in progress")
 lui:RecordAddonSetup("Grid2", "COMPLETED")
 local report = diagnostics:BuildReport()
+Check(diagnostics:GetLatestSession() and report:find("LUI_Exte v2611", 1, true),
+	"the report must read LUI's version from the renamed addon folder")
 Check(report:find("DandersFrames fixture-version", 1, true),
 	"loaded addon versions must include Danders without a fixed allowlist")
 Check(report:find("ADDON_SETUP_COMPLETED Grid2", 1, true),
@@ -109,5 +111,24 @@ Check(not diagnostics:IsRecording() and #session.events == savedEvents
 Check(diagnostics.SAVED_VARIABLES_PATH:find("<game folder>", 1, true)
 	and diagnostics.TAINT_LOG_PATH:find("<game folder>", 1, true),
 	"both exported paths must work without assuming Retail's installation folder")
+
+-- LoadExtraModules matches "LUI_" names. The companions carry that prefix since
+-- the rename, but are load-on-demand and must not be loaded at login.
+local coreFile = assert(io.open("LUI.lua"))
+local coreSource = coreFile:read("*a"); coreFile:close()
+local extraSource = coreSource:match("(function LUI:LoadExtraModules.-\nend)")
+assert(extraSource, "LoadExtraModules marker")
+local names = {"LUI_Exte", "LUI_Exte_Diagnostics", "LUI_Exte_Options", "LUI_Extension", "Other"}
+local core, loadedNames = {}, {}
+setfenv(assert(loadstring(extraSource)), {
+	LUI = core, strfind = string.find,
+	GetNumAddOns = function() return #names end,
+	GetAddOnInfo = function(i) return names[i], nil, nil, true end,
+	GetAddOnEnableState = function() return 2 end,
+	C_AddOns = {LoadAddOn = function(i) loadedNames[#loadedNames + 1] = names[i] end},
+})()
+core:LoadExtraModules()
+Check(table.concat(loadedNames, ",") == "LUI_Extension",
+	"only third-party LUI_ extensions are loaded at login, never the load-on-demand companions")
 
 print("Diagnostic checks passed: "..passed)

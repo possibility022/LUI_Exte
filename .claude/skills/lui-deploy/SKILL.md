@@ -11,4 +11,4 @@ description: Deploy the current LUI working tree to the local WoW Forever client
    - `/reload` is enough, unless a `.toc` changed or files were added: then the game must be restarted.
 4. Never claim anything was tested in game. Only the user's confirmation counts.
 
-Notes: a CurseForge update overwrites the test build. Commit and push stay separate steps (`lui-commit`), done only when the user asks.
+Notes: the addon installs as `LUI_Exte`, `LUI_Exte_Options` and `LUI_Exte_Diagnostics`. A CurseForge update only touches the original `LUI` folders; enable only one of the two addons at a time. Commit and push stay separate steps (`lui-commit`), done only when the user asks.

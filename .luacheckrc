@@ -37,7 +37,7 @@ read_globals = {
 
 -- Optional raid-frame setup writes VuhDo's own profile globals by design
 -- (it creates a separate LUI profile copy; see AGENTS.md).
-files["LUIOptions/RaidFrames.lua"] = {
+files["LUI_Exte_Options/RaidFrames.lua"] = {
 	globals = { "VUHDO_CONFIG", "VUHDO_CURRENT_PROFILE", "VUHDO_IS_DEFAULT_PROFILE" },
 }
 

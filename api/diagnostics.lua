@@ -1,7 +1,7 @@
 -- Always-available launcher. Only the on/off and return-screen flags live in
 -- LUIDB; the separate load-on-demand addon owns every diagnostic record.
 local _, LUI = ...
-local ADDON = "LUIDiagnostics"
+local ADDON = "LUI_Exte_Diagnostics"
 
 function LUI:GetDiagnosticsState()
 	local state = self.db.global.Diagnostics
@@ -22,7 +22,7 @@ function LUI:LoadDiagnostics(automaticResume)
 	if not C_AddOns.IsAddOnLoaded(ADDON) then
 		local loaded, reason = C_AddOns.LoadAddOn(ADDON)
 		if not loaded then
-			self:Print("LUI DEBUG: Could not load LUIDiagnostics (" .. tostring(reason) .. "). Check that its folder is installed beside LUI and enabled in the AddOns list.")
+			self:Print("LUI DEBUG: Could not load LUI_Exte_Diagnostics (" .. tostring(reason) .. "). Check that its folder is installed beside LUI_Exte and enabled in the AddOns list.")
 			return
 		end
 	end

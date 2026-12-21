@@ -30,7 +30,7 @@ for _, forever in ipairs({false, true}) do
         end
         env.UnitPower = function() return 4 end
         env.GetUnitChargedPowerPoints = function() return nil end
-        local function Load(path) setfenv(assert(loadfile(path)), env)("LUI", namespace) end
+        local function Load(path) setfenv(assert(loadfile(path)), env)("LUI_Exte", namespace) end
         Load("api/oUF13/elements/classpower.lua")
         local element = {}
         for i = 1, 5 do
@@ -92,7 +92,7 @@ for _, forever in ipairs({false, true}) do
             function frame:DisableElement() self.elementEnabled = false; classPower.disable(self) end
             function frame:PauseElement() self.paused = true; element.ClassPowerDisable(self, true) end
             function frame:ResumeElement() self.paused = false; element.ClassPowerEnable(self, false) end
-            setfenv(assert(loadfile("modules/unitframes/classpower_compat.lua")), env)("LUI", lui)
+            setfenv(assert(loadfile("modules/unitframes/classpower_compat.lua")), env)("LUI_Exte", lui)
             adapter:PrepareForeverComboPoints(frame)
             currentTarget = "first"
             initialize(frame)
@@ -148,7 +148,7 @@ local env = setmetatable({UnitIsConnected = function() return true end,
     UnitPlayerOrPetInParty = function(unit) return unit == "partypet1" end,
     UnitInRange = function() return opaque end}, {__index = _G})
 local namespace = {oUF = {AddElement = function(_, name, update) registered[name] = update end}}
-setfenv(assert(loadfile("api/oUF13/elements/range.lua")), env)("LUI", namespace)
+setfenv(assert(loadfile("api/oUF13/elements/range.lua")), env)("LUI_Exte", namespace)
 local frame = {__unit = "partypet1", Range = {insideAlpha = 1, outsideAlpha = .2},
     SetAlpha = function() error("eligible pets must use the native boolean alpha setter") end,
     SetAlphaFromBoolean = function(self, value, inside, outside) self.applied = {value, inside, outside} end}
@@ -194,7 +194,7 @@ for _, forever in ipairs({false, true}) do
             NewModule = function() return module end, GetModule = function() return module end,
             OutOfCombatWrapper = function(callback) return callback end}
         setfenv(assert(loadfile("api/oUF13/blizzard.lua")), env)("oUF", {oUF = ouf})
-        local function Load(path) setfenv(assert(loadfile(path)), env)("LUI", lui) end
+        local function Load(path) setfenv(assert(loadfile(path)), env)("LUI_Exte", lui) end
         Load("modules/unitframes/unitframes_init.lua")
         Load("modules/unitframes/options/toggle.lua")
         module.PositionFrame, module.ConfigureRaidGroupLabel = Noop, Noop

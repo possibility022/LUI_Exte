@@ -30,13 +30,13 @@ General.order = 1
 local function GetVersionText()
     if LUI.IsForever or LUI.IsRetail then
         local version, build = GetBuildInfo()
-        return format("%s - %s %s (%s)", GetAddOnMetadata("LUI", "Version"), LUI.IsForever and "Forever" or "Retail", version, build)
+        return format("%s - %s %s (%s)", GetAddOnMetadata("LUI_Exte", "Version"), LUI.IsForever and "Forever" or "Retail", version, build)
     end
     local version, alpha = strsplit("-", LUI.curseVersion)
     if not version then
-        return format("%s: %s", GAME_VERSION_LABEL, GetAddOnMetadata("LUI", "Version"))
+        return format("%s: %s", GAME_VERSION_LABEL, GetAddOnMetadata("LUI_Exte", "Version"))
     elseif not alpha then
-        return format("%s: %s", GAME_VERSION_LABEL, GetAddOnMetadata("LUI", "Version"))
+        return format("%s: %s", GAME_VERSION_LABEL, GetAddOnMetadata("LUI_Exte", "Version"))
     else
         return format("%s: %s, Alpha %s", GAME_VERSION_LABEL, version, alpha)
     end
@@ -90,7 +90,7 @@ local OTHER_PATRONS = "|cff1eff00Adam Moody, Andrew DePaola, Anthony Béchard, a
 
 General.args = {
     Welcome = Opt:Group({name = L["Core_Welcome"], args = {
-        IntroImage = Opt:Desc({name = " ", image = [=[Interface\AddOns\LUI\media\textures\logo2.tga]=], imageCoords = {0, 0, 1}, imageWidth = 512, imageHeight = 128, width = "full"}),
+        IntroImage = Opt:Desc({name = " ", image = [=[Interface\AddOns\LUI_Exte\media\textures\logo2.tga]=], imageCoords = {0, 0, 1}, imageWidth = 512, imageHeight = 128, width = "full"}),
         Spacer1 = Opt:Spacer({}),
 		IntroText = Opt:Desc({name = "Find settings and answers in the LUI Guide, or join our Discord for help, feedback and news. Select a link below and press Ctrl+C to copy it.", fontSize = "medium"}),
 		Guide = Opt:Input({name = "LUI Guide", get = function() return LUI.Links.Guide end, set = function() end, width = "full"}),

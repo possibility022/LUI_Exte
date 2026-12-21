@@ -168,7 +168,7 @@ These are well-known community resources. They weren't re-checked for this docum
 | oUF | https://github.com/oUF-wow/oUF | Unit-frame framework embedded in `api/oUF13`. |
 | LibSharedMedia-3.0 | https://www.wowace.com/projects/libsharedmedia-3-0 | Fonts, textures, borders. |
 | BigWigs packager | https://github.com/BigWigsMods/packager | Reads `.pkgmeta`, fetches `externals` into `libs/`, builds and uploads releases to CurseForge, Wago and WoWInterface. |
-| BugGrabber / BugSack | https://www.curseforge.com/wow/addons/bug-grabber | In-game error capture, integrated with LUIDiagnostics. |
+| BugGrabber / BugSack | https://www.curseforge.com/wow/addons/bug-grabber | In-game error capture, integrated with LUI_Exte_Diagnostics. |
 | WoWUIDev Discord | linked from https://warcraft.wiki.gg | Where Blizzard UI engineers post API change announcements. |
 
 ## 9. Working without a game client

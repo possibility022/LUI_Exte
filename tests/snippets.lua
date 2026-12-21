@@ -89,8 +89,8 @@ local function Reopen()
 end
 OpenDatabase()
 local opt = {}
-assert(loadfile("LUIOptions/LUIOptions.lua"))("LUIOptions", opt)
-assert(loadfile("LUIOptions/Snippets.lua"))("LUIOptions", opt)
+assert(loadfile("LUI_Exte_Options/LUIOptions.lua"))("LUI_Exte_Options", opt)
+assert(loadfile("LUI_Exte_Options/Snippets.lua"))("LUI_Exte_Options", opt)
 opt:OnEnable()
 local api = opt.Snippets
 local options = opt.options.args.Profiles.args.LayoutSnippets.args

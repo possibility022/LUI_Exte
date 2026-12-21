@@ -2,7 +2,7 @@
 -- This file belongs to UI Elements; it never changes click handlers or icons.
 local LUI = select(2, ...)
 local module = LUI:GetModule("UI Elements")
-local PATH = [[Interface\AddOns\LUI\media\buttons\]]
+local PATH = [[Interface\AddOns\LUI_Exte\media\buttons\]]
 local replacements, artwork = {}, {classic = {}, hd = {}}
 local silverButtonFiles = {}
 local records = setmetatable({}, {__mode = "k"})

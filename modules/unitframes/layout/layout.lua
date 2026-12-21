@@ -147,7 +147,7 @@ local supportsClassPower = module.supportsClassPower
 --	Textures and Medias
 ------------------------------------------------------------------------
 
-local mediaPath = [=[Interface\Addons\LUI\media\]=]
+local mediaPath = [=[Interface\Addons\LUI_Exte\media\]=]
 
 local highlightTex = mediaPath..[=[statusbars\highlightTex.tga]=]
 local normTex = mediaPath..[=[statusbars\ufNameplates.tga]=]
@@ -1432,7 +1432,7 @@ module.funcs = {
 	RaidTargetIndicator = function(self, unit, oufdb)
 		if not self.RaidTargetIndicator then
 			self.RaidTargetIndicator = self.Overlay:CreateTexture(nil, "OVERLAY")
-			self.RaidTargetIndicator:SetTexture("Interface\\AddOns\\LUI\\media\\textures\\icons\\raidicons.blp")
+			self.RaidTargetIndicator:SetTexture("Interface\\AddOns\\LUI_Exte\\media\\textures\\icons\\raidicons.blp")
 		end
 
 		self.RaidTargetIndicator:SetHeight(oufdb.RaidMarkerIndicator.Size)

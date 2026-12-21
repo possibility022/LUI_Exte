@@ -36,6 +36,7 @@
 - Chat: Fixed errors when opening temporary whisper conversations and applied chat styling to the new window.
 - Tooltip: Removed Blizzard's right-click instruction from unit tooltips after native tooltip updates.
 - Core: Removed all bundled fonts except Noto Sans for licensing reasons and made it the default; settings that still name a removed font show the game's default font until another one is chosen.
+- Core: Renamed the addon to LUI Exte with its own folders (LUI_Exte, LUI_Exte_Options and LUI_Exte_Diagnostics); old settings are not picked up automatically, because the SavedVariables file name follows the folder (LUI.lua is now LUI_Exte.lua).
 
 ---
 

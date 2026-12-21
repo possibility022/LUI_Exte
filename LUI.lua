@@ -74,29 +74,29 @@ LUI[LUI.playerClass] = true
 LUI.profileName = format("%s - %s", LUI.playerName, LUI.playerRealm)
 
 -- REGISTER FONTS
-Media:Register("font", "NotoSans-SCB", [[Interface\AddOns\LUI\media\fonts\NotoSans-SemiCondensedBold.ttf]])
+Media:Register("font", "NotoSans-SCB", [[Interface\AddOns\LUI_Exte\media\fonts\NotoSans-SemiCondensedBold.ttf]])
 
 -- REGISTER BORDERS
-Media:Register("border", "glow", [[Interface\Addons\LUI\media\borders\glow.tga]])
-Media:Register("border", "Stripped", [[Interface\Addons\LUI\media\borders\Stripped.tga]])
-Media:Register("border", "Stripped_hard", [[Interface\Addons\LUI\media\borders\Stripped_hard.tga]])
-Media:Register("border", "Stripped_medium", [[Interface\Addons\LUI\media\borders\Stripped_medium.tga]])
+Media:Register("border", "glow", [[Interface\Addons\LUI_Exte\media\borders\glow.tga]])
+Media:Register("border", "Stripped", [[Interface\Addons\LUI_Exte\media\borders\Stripped.tga]])
+Media:Register("border", "Stripped_hard", [[Interface\Addons\LUI_Exte\media\borders\Stripped_hard.tga]])
+Media:Register("border", "Stripped_medium", [[Interface\Addons\LUI_Exte\media\borders\Stripped_medium.tga]])
 
 -- REGISTER STATUSBARS
 -- Keep this legacy media name because existing profiles may still reference it.
-Media:Register("statusbar", "oUF LUI", [[Interface\AddOns\LUI\media\statusbars\Minimalist.tga]])
-Media:Register("statusbar", "LUI_Gradient", [[Interface\AddOns\LUI\media\statusbars\Gradient.tga]])
-Media:Register("statusbar", "LUI_Minimalist", [[Interface\AddOns\LUI\media\statusbars\Minimalist.tga]])
-Media:Register("statusbar", "LUI_Ruben", [[Interface\AddOns\LUI\media\statusbars\Ruben.tga]])
-Media:Register("statusbar", "Smelly", [[Interface\AddOns\LUI\media\statusbars\Smelly.tga]])
-Media:Register("statusbar", "Neal", [[Interface\AddOns\LUI\media\statusbars\Neal.blp]])
-Media:Register("statusbar", "RenaitreMinion", [[Interface\AddOns\LUI\media\statusbars\RenaitreMinion.tga]])
-Media:Register("statusbar", "Otravi", [[Interface\AddOns\LUI\media\statusbars\Otravi.tga]])
-Media:Register("statusbar", "Empty", [[Interface\AddOns\LUI\media\textures\blank.tga]])
+Media:Register("statusbar", "oUF LUI", [[Interface\AddOns\LUI_Exte\media\statusbars\Minimalist.tga]])
+Media:Register("statusbar", "LUI_Gradient", [[Interface\AddOns\LUI_Exte\media\statusbars\Gradient.tga]])
+Media:Register("statusbar", "LUI_Minimalist", [[Interface\AddOns\LUI_Exte\media\statusbars\Minimalist.tga]])
+Media:Register("statusbar", "LUI_Ruben", [[Interface\AddOns\LUI_Exte\media\statusbars\Ruben.tga]])
+Media:Register("statusbar", "Smelly", [[Interface\AddOns\LUI_Exte\media\statusbars\Smelly.tga]])
+Media:Register("statusbar", "Neal", [[Interface\AddOns\LUI_Exte\media\statusbars\Neal.blp]])
+Media:Register("statusbar", "RenaitreMinion", [[Interface\AddOns\LUI_Exte\media\statusbars\RenaitreMinion.tga]])
+Media:Register("statusbar", "Otravi", [[Interface\AddOns\LUI_Exte\media\statusbars\Otravi.tga]])
+Media:Register("statusbar", "Empty", [[Interface\AddOns\LUI_Exte\media\textures\blank.tga]])
 
 LUI.Media = {
-	["blank"] = [[Interface\AddOns\LUI\media\textures\blank.tga]],
-	["glowTex"] = [[Interface\AddOns\LUI\media\borders\glow.tga]],
+	["blank"] = [[Interface\AddOns\LUI_Exte\media\textures\blank.tga]],
+	["glowTex"] = [[Interface\AddOns\LUI_Exte\media\borders\glow.tga]],
 }
 
 LUI.Opposites = {
@@ -341,7 +341,8 @@ function LUI:LoadExtraModules()
 	for i=1, GetNumAddOns() do
 		local name, _, _, loadable = GetAddOnInfo(i)
 		local enabled = GetAddOnEnableState(name) > 0
-		if strfind(name, "LUI_") and enabled and loadable then
+		-- The load-on-demand LUI_Exte companions also match, but must only load when needed.
+		if strfind(name, "LUI_") and not strfind(name .. "_", "LUI_Exte_", 1, true) and enabled and loadable then
 			C_AddOns.LoadAddOn(i)
 		end
 	end
@@ -671,7 +672,7 @@ function LUI:OnInitialize()
 	self.db.RegisterCallback(self, "OnProfileCopied", "Refresh")
 	self.db.RegisterCallback(self, "OnProfileReset", "Refresh")
 
-	self:RegisterChatCommand(addonname, "ChatCommand")
+	self:RegisterChatCommand("lui", "ChatCommand")
 
 	Media.RegisterCallback(self, "LibSharedMedia_Registered", function(_, mediaType, key)
 		if mediaType == "font" and key == db.General.DamageFont then

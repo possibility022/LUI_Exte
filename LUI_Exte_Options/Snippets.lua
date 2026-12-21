@@ -96,7 +96,7 @@ function Snippets:Export(selected, name)
 	if not CheckSections(data) then return nil, "Select sections containing supported LUI settings." end
 	local payload = {
 		kind = KIND, format = FORMAT, name = name, client = Client(),
-		addonVersion = C_AddOns.GetAddOnMetadata("LUI", "Version") or "unknown",
+		addonVersion = C_AddOns.GetAddOnMetadata("LUI_Exte", "Version") or "unknown",
 		sections = data,
 	}
 	local text = PREFIX .. LibStub("AceSerializer-3.0"):Serialize(payload)

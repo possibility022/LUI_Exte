@@ -1,8 +1,8 @@
-package-as: LUI
+package-as: LUI_Exte
 
 move-folders:
-  LUI/LUIOptions: LUIOptions
-  LUI/LUIDiagnostics: LUIDiagnostics
+  LUI_Exte/LUI_Exte_Options: LUI_Exte_Options
+  LUI_Exte/LUI_Exte_Diagnostics: LUI_Exte_Diagnostics
 
 externals:
   libs/LibStub:

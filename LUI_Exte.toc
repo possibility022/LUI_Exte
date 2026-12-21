@@ -1,6 +1,6 @@
 ## Interface: 120107, 16001
 ## Version: v2611
-## Title: LUI
+## Title: LUI Exte
 ## Author: Siku, Nitsah, Pahn
 ## Notes: User Interface Modification
 ## SavedVariables: LUIDB

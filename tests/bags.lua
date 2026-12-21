@@ -127,7 +127,7 @@ local function Setup(forever)
     local lui = {IsForever = forever, GetModule = function() return module end, NewModule = function() return module end,
         SetNativeReplacementActive = Noop, Print = Noop, TooltipHasWidgets = function() return false end,
         HasClientFeature = function() return false end}
-    local function Load(path) setfenv(assert(loadfile(path)), env)("LUI", lui) end
+    local function Load(path) setfenv(assert(loadfile(path)), env)("LUI_Exte", lui) end
     Load("modules/bags/bags_init.lua")
     module.db = {profile = Copy(module.defaults.profile), char = Copy(module.defaults.char)}
     Load("modules/bags/bags.lua")

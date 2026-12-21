@@ -160,14 +160,14 @@ function D:RefreshWindow()
 				or "After Stop, save & reload UI, the file is ready to attach."
 			reportBox:SetText(saveHint .. "\n\nFILE LOCATION (Retail / Forever)\n" .. self.SAVED_VARIABLES_PATH
 				.. "\n\nOpen the folder of the WoW client you are testing (Retail or Forever), then WTF, Account, your account folder and SavedVariables."
-				.. "\n\nAttach LUIDiagnostics.lua. Do not send LUI.lua, the .bak file or your whole WTF folder."
+				.. "\n\nAttach LUI_Exte_Diagnostics.lua. Do not send LUI_Exte.lua, the .bak file or your whole WTF folder."
 				.. "\n\nDISCORD\n" .. DISCORD
 				.. "\n\nPost in the LUI support / bug-report area, or the thread where the team requested your log."
 				.. "\n\nDescribe what happened, what you were doing and roughly when it occurred. The file includes up to 3 sessions; the copyable report shows the latest session."
 				.. "\n\nYou can also use Copy report to avoid looking through folders. Nothing is uploaded automatically.")
 			window.note:SetText("<game folder> is the client folder you launch; <account folder> is your account directory. Error text may contain names. Review the report before sharing.")
 			if current and current.actionBars then
-				window.note:SetText("Action-bar trace: also attach " .. self.TAINT_LOG_PATH .. " alongside LUIDiagnostics.lua. Check timestamps for this session; older native log entries are retained.")
+				window.note:SetText("Action-bar trace: also attach " .. self.TAINT_LOG_PATH .. " alongside LUI_Exte_Diagnostics.lua. Check timestamps for this session; older native log entries are retained.")
 			end
 		end
 		window.primary:SetText("Select all (then Ctrl+C)")

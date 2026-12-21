@@ -4,7 +4,7 @@ local Profiles = Opt.SetupProfiles
 
 local FRAME_WIDTH, FRAME_HEIGHT, SPACING = 80, 33, 4
 local OFFSET_X, OFFSET_Y = -28, 40
-local TEXTURE = "Interface\\AddOns\\LUI\\media\\statusbars\\Gradient.tga"
+local TEXTURE = "Interface\\AddOns\\LUI_Exte\\media\\statusbars\\Gradient.tga"
 local setups = {}
 local confirmedProfiles = {}
 

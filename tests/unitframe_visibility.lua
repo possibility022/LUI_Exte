@@ -47,7 +47,7 @@ local lui = {Points = {CENTER = "Center", LEFT = "Left", RIGHT = "Right"}, db = 
     RegisterModule = function(_, m) m.db = {profile = Copy(m.defaults.profile)}; m.registered = true end}
 env.LUI = lui
 local function Load(file, namespace, addon)
-    local fn = assert(loadfile(file)); setfenv(fn, env)(addon or "LUI", namespace or lui)
+    local fn = assert(loadfile(file)); setfenv(fn, env)(addon or "LUI_Exte", namespace or lui)
 end
 Load("api/utils.lua")
 Load("modules/unitframes/unitframes_init.lua")
@@ -67,7 +67,7 @@ for _, method in ipairs({"Group", "InlineGroup", "Header", "Desc", "Execute", "T
     "PositionX", "PositionY", "OffsetX", "OffsetY", "Spacer", "Color", "MediaFont", "MediaStatusbar", "MediaBackground", "MediaBorder"}) do
     opt[method] = function(_, t) t = t or {}; if method == "Group" or method == "InlineGroup" then t.args = t.args or {} end; return t end
 end
-Load("LUIOptions/Unitframes.lua", opt, "LUIOptions")
+Load("LUI_Exte_Options/Unitframes.lua", opt, "LUI_Exte_Options")
 local anchor = options.args.player.args.General.args.Anchor
 local viewers = {"EssentialCooldownViewer", "UtilityCooldownViewer", "BuffIconCooldownViewer", "BuffBarCooldownViewer"}
 for _, name in ipairs(viewers) do Check(not anchor.values()[name] and not env[name], "missing CDM anchors are not created or offered") end

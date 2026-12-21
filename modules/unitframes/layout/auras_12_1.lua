@@ -108,7 +108,7 @@ local function MakeInitializer(state, kind)
         button.AuraTypeHolder = auraTypeHolder
 
         local auraType = auraTypeHolder:CreateTexture(nil, "OVERLAY")
-        auraType:SetTexture([[Interface\AddOns\LUI\media\buttons\ufAura.tga]])
+        auraType:SetTexture([[Interface\AddOns\LUI_Exte\media\buttons\ufAura.tga]])
         auraType:SetPoint("TOPLEFT", button, "TOPLEFT", -2, 2)
         auraType:SetPoint("BOTTOMRIGHT", button, "BOTTOMRIGHT", 2, -2)
         auraType:SetTexCoord(0, 1, 0.02, 1)

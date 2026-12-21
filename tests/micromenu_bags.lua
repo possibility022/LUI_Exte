@@ -71,7 +71,7 @@ local function Setup(forever, customBags)
         NewModule = function(_, name) assert(name == "Micromenu"); return micro end,
         GetModule = function(_, name) if name == "Bags" then return bags end; return micro end,
     }
-    setfenv(assert(loadfile("modules/micromenu/micromenu.lua")), env)("LUI", lui)
+    setfenv(assert(loadfile("modules/micromenu/micromenu.lua")), env)("LUI_Exte", lui)
     local function Native(callback, ...)
         local previous = context; context = "Blizzard"
         callback(...)

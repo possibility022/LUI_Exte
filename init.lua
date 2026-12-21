@@ -3,7 +3,8 @@ local addonName, LUI = ...
 
 ---@class LUIAddon : AceAddon, AceEvent-3.0, AceConsole-3.0, AceComm-3.0, AceHook-3.0
 ---@field db AceDBObject-3.0
-LUI = LibStub("AceAddon-3.0"):NewAddon(LUI, addonName, "AceComm-3.0", "AceConsole-3.0", "AceEvent-3.0", "AceHook-3.0")
+-- The internal AceAddon name stays "LUI"; the folder (addonName) is LUI_Exte.
+LUI = LibStub("AceAddon-3.0"):NewAddon(LUI, "LUI", "AceComm-3.0", "AceConsole-3.0", "AceEvent-3.0", "AceHook-3.0")
 LUI.L = LibStub("AceLocale-3.0"):GetLocale(addonName)
 LUI:SetDefaultModuleLibraries("AceEvent-3.0")
 
@@ -28,16 +29,16 @@ LUI.cmdList = {
 }
 
 function LUI:OpenOptions()
-	if not C_AddOns.IsAddOnLoaded("LUIOptions") then
-		local loaded, reason = C_AddOns.LoadAddOn("LUIOptions")
+	if not C_AddOns.IsAddOnLoaded("LUI_Exte_Options") then
+		local loaded, reason = C_AddOns.LoadAddOn("LUI_Exte_Options")
 		if not loaded then
-			self:Print("LUIOptions could not be loaded (" .. tostring(reason or "unknown reason") .. "). Check that the addon is installed and enabled.")
+			self:Print("LUI_Exte_Options could not be loaded (" .. tostring(reason or "unknown reason") .. "). Check that the addon is installed and enabled.")
 			return
 		end
 	end
 
 	if type(self.NewOpen) ~= "function" then
-		self:Print("LUIOptions did not finish loading. Please check for an earlier Lua error and reload the UI.")
+		self:Print("LUI_Exte_Options did not finish loading. Please check for an earlier Lua error and reload the UI.")
 		return
 	end
 	return self:NewOpen()

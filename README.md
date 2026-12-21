@@ -24,15 +24,17 @@ The current Retail build has been modernized for the latest Blizzard UI systems 
 
 ## Installation
 
-This fork is installed by hand. **LUI Core** in the CurseForge app is the original addon, and updating it there overwrites this version. The source code does not include the libraries in `libs/`, so keep the ones from an installed LUI release.
+This fork is installed by hand, in its own folders: `LUI_Exte`, `LUI_Exte_Options` and `LUI_Exte_Diagnostics`. **LUI Core** in the CurseForge app is the original addon; it uses the `LUI` folders and does not overwrite this version. The two can be installed side by side, but enable only one of them at a time. The source code does not include the libraries in `libs/`, so copy the ones from an installed LUI release.
 
 1. Exit World of Warcraft completely.
 2. Back up your `WTF` folder if you want an additional copy of your settings.
-3. Move `Interface/AddOns/LUI/libs` aside, then delete the existing `Interface/AddOns/LUI`, `Interface/AddOns/LUIOptions` and, if present, `Interface/AddOns/LUIDiagnostics` addon folders.
-4. Copy this repository into `World of Warcraft/_retail_/Interface/AddOns/LUI`, move its `LUIOptions` and `LUIDiagnostics` folders up next to `LUI`, and put `libs` back into `LUI`.
-5. Start World of Warcraft and enable LUI and LUIOptions. Keep LUIDiagnostics enabled in the AddOns list if you want to use its guided diagnostic window; recording is activated separately inside the window.
+3. When updating this fork, move `Interface/AddOns/LUI_Exte/libs` aside, then delete the existing `LUI_Exte`, `LUI_Exte_Options` and `LUI_Exte_Diagnostics` folders in `Interface/AddOns`. For a first installation, copy `libs` from an installed original LUI (`Interface/AddOns/LUI/libs`).
+4. Copy this repository into `World of Warcraft/_retail_/Interface/AddOns/LUI_Exte`, move its `LUI_Exte_Options` and `LUI_Exte_Diagnostics` folders up next to `LUI_Exte`, and put `libs` into `LUI_Exte`.
+5. Start World of Warcraft and enable LUI Exte and LUI Exte Options, and disable the original LUI. Keep LUI Exte Diagnostics enabled in the AddOns list if you want to use its guided diagnostic window; recording is activated separately inside the window.
 
-**Do not merge a new release into old LUI addon folders.** A clean replacement prevents obsolete files from older versions from being loaded. Removing the addon folders does not remove your profiles; those are stored separately in the account's `WTF` folder.
+Settings from the original LUI, or from versions of this fork that used the `LUI` folder, are not picked up automatically, because the settings file is named after the folder: `LUI.lua` became `LUI_Exte.lua` in `WTF/Account/<account folder>/SavedVariables`.
+
+**Do not merge a new release into old LUI Exte addon folders.** A clean replacement prevents obsolete files from older versions from being loaded. Removing the addon folders does not remove your profiles; those are stored separately in the account's `WTF` folder.
 
 ## First start
 
@@ -55,11 +57,11 @@ a safe moment outside combat. Recording continues until explicitly stopped.
 
 Enable **!BugGrabber** to include general Lua errors and original stack traces.
 Without it, native blocked actions and Lua warnings are still recorded. Copy
-the latest session report from the window, or attach `LUIDiagnostics.lua` from
+the latest session report from the window, or attach `LUI_Exte_Diagnostics.lua` from
 your account's `WTF/Account/<account folder>/SavedVariables` directory after
 stopping and saving. Error text may contain names; inspect it before sharing.
 
-See [LUIDiagnostics/README.md](LUIDiagnostics/README.md) for the full workflow,
+See [LUI_Exte_Diagnostics/README.md](LUI_Exte_Diagnostics/README.md) for the full workflow,
 recorded data and history limits.
 
 ## Compatibility

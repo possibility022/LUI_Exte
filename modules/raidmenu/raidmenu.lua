@@ -65,10 +65,10 @@ local function QueueAfterCombat(action)
 	combatQueue:Show()
 end
 
-local RAIDMENU_NORMAL_TEXTURE = "Interface\\AddOns\\LUI\\media\\templates\\v3\\RaidMenu"
-local RAIDMENU_BG_TEXTURE = "Interface\\AddOns\\LUI\\media\\templates\\v3\\RaidMenu_BG"
-local RAIDMENU_BORDER_TEXTURE = "Interface\\AddOns\\LUI\\media\\templates\\v3\\RaidMenu_Border"
-local RAID_MARKER_ICON_TEXTURE = "Interface\\AddOns\\LUI\\media\\textures\\icons\\raidicons.blp"
+local RAIDMENU_NORMAL_TEXTURE = "Interface\\AddOns\\LUI_Exte\\media\\templates\\v3\\RaidMenu"
+local RAIDMENU_BG_TEXTURE = "Interface\\AddOns\\LUI_Exte\\media\\templates\\v3\\RaidMenu_BG"
+local RAIDMENU_BORDER_TEXTURE = "Interface\\AddOns\\LUI_Exte\\media\\templates\\v3\\RaidMenu_Border"
+local RAID_MARKER_ICON_TEXTURE = "Interface\\AddOns\\LUI_Exte\\media\\textures\\icons\\raidicons.blp"
 local Y_normal, Y_compact = 107, 101
 local X_normal, X_compact = 0, -50
 local WorldMarkerTexCoords = {
