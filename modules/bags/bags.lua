@@ -70,9 +70,9 @@ local CORNER_UVS = {
 -- 16px tile. Crop their transparent margins for the outer bag frame so its
 -- thickness setting sizes the painted band, not the mostly empty tile.
 local STRIPPED_BANDS = {
-    ["interface/addons/lui/media/borders/stripped.tga"] = {1, 6},
-    ["interface/addons/lui/media/borders/stripped_medium.tga"] = {2, 5},
-    ["interface/addons/lui/media/borders/stripped_hard.tga"] = {1, 6},
+    ["interface/addons/lui_exte/media/borders/stripped.tga"] = {1, 6},
+    ["interface/addons/lui_exte/media/borders/stripped_medium.tga"] = {2, 5},
+    ["interface/addons/lui_exte/media/borders/stripped_hard.tga"] = {1, 6},
 }
 
 -- Measured from the Blizzard/Details packed border images: tile size, painted

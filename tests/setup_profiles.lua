@@ -41,7 +41,7 @@ local db = LibStub("AceDB-3.0"):New(saved, nil, "Mine")
 local child = db:RegisterNamespace("ActionBars")
 local lui = {db = {global = {}}}
 local opt = {LUI = lui}
-assert(loadfile("LUIOptions/SetupProfiles.lua"))("LUIOptions", opt)
+assert(loadfile("LUI_Exte_Options/SetupProfiles.lua"))("LUI_Exte_Options", opt)
 local api, adapter = opt.SetupProfiles, opt.SetupProfiles:Ace(db)
 local before = Copy(saved)
 local plan = assert(api:Plan("Bartender4", adapter))
@@ -71,7 +71,7 @@ assert(api:Run("Bartender4", adapter, plan, function() end))
 Check(Count(saved.profiles) == count, "repeat setup must not create duplicates")
 -- Ownership survives reopening the LUI options namespace.
 local reopened = {LUI = lui}
-assert(loadfile("LUIOptions/SetupProfiles.lua"))("LUIOptions", reopened)
+assert(loadfile("LUI_Exte_Options/SetupProfiles.lua"))("LUI_Exte_Options", reopened)
 Check(reopened.SetupProfiles:Plan("Bartender4", adapter).target == target, "ownership must persist across options reloads")
 -- Each addon has its own ownership record even if profile names overlap.
 db:SetProfile("Mine")

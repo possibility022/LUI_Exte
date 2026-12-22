@@ -13,7 +13,7 @@ local LUI = select(2, ...)
 ---@class LUI.Artwork : LUIModule
 local module = LUI:GetModule("Artwork")
 
-local OLD_DIR = [[Interface\AddOns\LUI\media\templates\v3\]]
+local OLD_DIR = [[Interface\AddOns\LUI_Exte\media\templates\v3\]]
 local ANIM_DURATION = 0.5
 
 local db

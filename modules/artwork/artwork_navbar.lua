@@ -8,12 +8,12 @@ local LUI = select(2, ...)
 ---@class LUI.Artwork : LUIModule
 local module = LUI:GetModule("Artwork")
 
-local OLD_DIR = [[Interface\AddOns\LUI\media\templates\v3\]]
+local OLD_DIR = [[Interface\AddOns\LUI_Exte\media\templates\v3\]]
 local ANIM_DURATION = 0.5
 local ALPHA = 0.75
 
 -- constants
-local INFOPANEL_TEXTURE = "Interface\\AddOns\\LUI\\media\\textures\\infopanel"
+local INFOPANEL_TEXTURE = "Interface\\AddOns\\LUI_Exte\\media\\textures\\infopanel"
 
 ---@type table<string, Button>
 local _navButtons = {}
@@ -90,7 +90,7 @@ function module:CreateNavBar()
 	leftBorder:SetSize(1024, 1024)
 	leftBorder:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", -30, -31)
 	leftBorder:SetFrameStrata("LOW")
-	leftBorder.Texture = LUI:CreateFrameTexture(leftBorder, [[Interface\AddOns\LUI\media\templates\v3\info_left]])
+	leftBorder.Texture = LUI:CreateFrameTexture(leftBorder, [[Interface\AddOns\LUI_Exte\media\templates\v3\info_left]])
 	leftBorder.Texture:SetVertexColor(0, 0, 0, 0.9)
 	leftBorder:Show()
 
@@ -98,14 +98,14 @@ function module:CreateNavBar()
 	leftBorderBack:SetSize(1024, 1024)
 	leftBorderBack:SetPoint("BOTTOMLEFT", leftBorder, "BOTTOMLEFT", 7, 8)
 	leftBorderBack:SetFrameStrata("LOW")
-	leftBorderBack.Texture = LUI:CreateFrameTexture(leftBorderBack, [[Interface\AddOns\LUI\media\templates\v3\info_left_back]])
+	leftBorderBack.Texture = LUI:CreateFrameTexture(leftBorderBack, [[Interface\AddOns\LUI_Exte\media\templates\v3\info_left_back]])
 	leftBorderBack:SetFrameLevel(leftBorder:GetFrameLevel() - 1)
 
 	local rightBorder = CreateFrame("Frame", "LUIArtwork_RightBorder", UIParent)
 	rightBorder:SetSize(1024, 1024)
 	rightBorder:SetPoint("BOTTOMRIGHT", UIParent, "BOTTOMRIGHT", 36, -31)
 	rightBorder:SetFrameStrata("LOW")
-	rightBorder.Texture = LUI:CreateFrameTexture(rightBorder, [[Interface\AddOns\LUI\media\templates\v3\info_right]])
+	rightBorder.Texture = LUI:CreateFrameTexture(rightBorder, [[Interface\AddOns\LUI_Exte\media\templates\v3\info_right]])
 	rightBorder.Texture:SetVertexColor(0, 0, 0, 0.9)
 	rightBorder:Show()
 
@@ -113,7 +113,7 @@ function module:CreateNavBar()
 	rightBorderBack:SetSize(1024, 1024)
 	rightBorderBack:SetPoint("BOTTOMRIGHT", rightBorder, "BOTTOMRIGHT", -7, 8)
 	rightBorderBack:SetFrameStrata("LOW")
-	rightBorderBack.Texture = LUI:CreateFrameTexture(rightBorderBack, [[Interface\AddOns\LUI\media\templates\v3\info_right_back]])
+	rightBorderBack.Texture = LUI:CreateFrameTexture(rightBorderBack, [[Interface\AddOns\LUI_Exte\media\templates\v3\info_right_back]])
 	rightBorderBack:SetFrameLevel(rightBorder:GetFrameLevel() - 1)
 
 	topBackground:SetFrameLevel(centerBackground:GetFrameLevel() + 1)

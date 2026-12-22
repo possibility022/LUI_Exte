@@ -236,9 +236,9 @@ end
 
 -- Constants
 
-local TEXTURE_PATH_FORMAT = "Interface\\AddOns\\LUI\\modules\\micromenu\\micro_%s.tga"
-local BACKGROUND_TEXTURE_PATH = "Interface\\AddOns\\LUI\\modules\\micromenu\\micro_background.tga"
-local EXTRA_TEXTURE_PATH = "Interface\\AddOns\\LUI\\media\\templates\\v3\\"
+local TEXTURE_PATH_FORMAT = "Interface\\AddOns\\LUI_Exte\\modules\\micromenu\\micro_%s.tga"
+local BACKGROUND_TEXTURE_PATH = "Interface\\AddOns\\LUI_Exte\\modules\\micromenu\\micro_background.tga"
+local EXTRA_TEXTURE_PATH = "Interface\\AddOns\\LUI_Exte\\media\\templates\\v3\\"
 local FIRST_TEXTURE_SIZE_WIDTH = 46
 local LAST_TEXTURE_SIZE_WIDTH = 48
 local TEXTURE_SIZE_HEIGHT = 28

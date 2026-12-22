@@ -42,7 +42,7 @@
                 LUI:HideTooltip(GameTooltip, self)
             </OnLeave>
         </Scripts>
-        <NormalTexture file="Interface\AddOns\LUI\media\textures\icons\chatcopy"/>
+        <NormalTexture file="Interface\AddOns\LUI_Exte\media\textures\icons\chatcopy"/>
         <HighlightTexture file="Interface\Buttons\ButtonHilight-Square"/>
     </Button>
 

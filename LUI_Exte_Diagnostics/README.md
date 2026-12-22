@@ -1,6 +1,6 @@
 # LUI Diagnostics 0.1.6
 
-An optional addon bundled beside LUI and LUIOptions. Open **LUI DEBUG** in the
+An optional addon bundled beside `LUI_Exte` and `LUI_Exte_Options`. Open **LUI DEBUG** in the
 LUI options, then **Open LUI DEBUG**. `/luidebug` and `/lui diagnostics` open the
 same guided window. The existing `/lui debug` developer command is unchanged.
 
@@ -17,7 +17,7 @@ When dragging fails, use `/luidrag` **before reloading** to pin the current
 state, then `/luidrag stop` outside combat to save and reload. Send both:
 
 - `World of Warcraft/<game folder>/Logs/taint.log`
-- The `LUIDiagnostics.lua` SavedVariables file described below.
+- The `LUI_Exte_Diagnostics.lua` SavedVariables file described below.
 
 The trace reads all 96 standard action buttons, their visibility, grid and
 selected Lua-field taint status, the PlayerSpells window/tab, unspent talent
@@ -47,14 +47,14 @@ not deleted. Match timestamps to the new session.
 
 The complete SavedVariables file contains up to three sessions:
 
-`World of Warcraft/<game folder>/WTF/Account/<account folder>/SavedVariables/LUIDiagnostics.lua`
+`World of Warcraft/<game folder>/WTF/Account/<account folder>/SavedVariables/LUI_Exte_Diagnostics.lua`
 
 `<game folder>` is the folder of the WoW client you are testing (Retail or
 Forever); `<account folder>` is your own account directory. Use **Copy report**
 if you prefer to share the latest session without finding the file.
 
 WoW writes the latest data on a normal reload or logout. A crash/forced exit can
-lose data not yet written. Share this one file, not LUI.lua, its .bak backup or
+lose data not yet written. Share this one file, not LUI_Exte.lua, its .bak backup or
 your entire WTF folder. Nothing is sent automatically. The Discord address in
 the window is the one already present in LUI's localization files.
 
@@ -97,12 +97,12 @@ profiles, chat history, guild/friend rosters or raw Blizzard UI tables. Error
 messages or stack text may themselves include names: inspect before sharing.
 Forbidden frames and secret values are treated as unavailable/restricted.
 
-`LUIDB.global.Diagnostics` holds only activation/return-screen flags. The
+`LUI_ExteDB.global.Diagnostics` holds only activation/return-screen flags. The
 separate `LUIDiagnosticsDB` SavedVariable owns all diagnostic records.
 The recorder is load-on-demand; when disabled it is loaded only when opening
 the wizard or returning to the sharing screen, and has no capture listeners.
 The fixed LUI options entry is not a toggleable module. Disabling or removing
-the LUIDiagnostics addon in WoW's AddOns list prevents it from loading and the
+the LUI Exte Diagnostics addon in WoW's AddOns list prevents it from loading and the
 launcher explains the problem.
 
 ## Implementation and verification

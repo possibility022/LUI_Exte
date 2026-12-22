@@ -74,29 +74,29 @@ LUI[LUI.playerClass] = true
 LUI.profileName = format("%s - %s", LUI.playerName, LUI.playerRealm)
 
 -- REGISTER FONTS
-Media:Register("font", "NotoSans-SCB", [[Interface\AddOns\LUI\media\fonts\NotoSans-SemiCondensedBold.ttf]])
+Media:Register("font", "NotoSans-SCB", [[Interface\AddOns\LUI_Exte\media\fonts\NotoSans-SemiCondensedBold.ttf]])
 
 -- REGISTER BORDERS
-Media:Register("border", "glow", [[Interface\Addons\LUI\media\borders\glow.tga]])
-Media:Register("border", "Stripped", [[Interface\Addons\LUI\media\borders\Stripped.tga]])
-Media:Register("border", "Stripped_hard", [[Interface\Addons\LUI\media\borders\Stripped_hard.tga]])
-Media:Register("border", "Stripped_medium", [[Interface\Addons\LUI\media\borders\Stripped_medium.tga]])
+Media:Register("border", "glow", [[Interface\Addons\LUI_Exte\media\borders\glow.tga]])
+Media:Register("border", "Stripped", [[Interface\Addons\LUI_Exte\media\borders\Stripped.tga]])
+Media:Register("border", "Stripped_hard", [[Interface\Addons\LUI_Exte\media\borders\Stripped_hard.tga]])
+Media:Register("border", "Stripped_medium", [[Interface\Addons\LUI_Exte\media\borders\Stripped_medium.tga]])
 
 -- REGISTER STATUSBARS
 -- Keep this legacy media name because existing profiles may still reference it.
-Media:Register("statusbar", "oUF LUI", [[Interface\AddOns\LUI\media\statusbars\Minimalist.tga]])
-Media:Register("statusbar", "LUI_Gradient", [[Interface\AddOns\LUI\media\statusbars\Gradient.tga]])
-Media:Register("statusbar", "LUI_Minimalist", [[Interface\AddOns\LUI\media\statusbars\Minimalist.tga]])
-Media:Register("statusbar", "LUI_Ruben", [[Interface\AddOns\LUI\media\statusbars\Ruben.tga]])
-Media:Register("statusbar", "Smelly", [[Interface\AddOns\LUI\media\statusbars\Smelly.tga]])
-Media:Register("statusbar", "Neal", [[Interface\AddOns\LUI\media\statusbars\Neal.blp]])
-Media:Register("statusbar", "RenaitreMinion", [[Interface\AddOns\LUI\media\statusbars\RenaitreMinion.tga]])
-Media:Register("statusbar", "Otravi", [[Interface\AddOns\LUI\media\statusbars\Otravi.tga]])
-Media:Register("statusbar", "Empty", [[Interface\AddOns\LUI\media\textures\blank.tga]])
+Media:Register("statusbar", "oUF LUI", [[Interface\AddOns\LUI_Exte\media\statusbars\Minimalist.tga]])
+Media:Register("statusbar", "LUI_Gradient", [[Interface\AddOns\LUI_Exte\media\statusbars\Gradient.tga]])
+Media:Register("statusbar", "LUI_Minimalist", [[Interface\AddOns\LUI_Exte\media\statusbars\Minimalist.tga]])
+Media:Register("statusbar", "LUI_Ruben", [[Interface\AddOns\LUI_Exte\media\statusbars\Ruben.tga]])
+Media:Register("statusbar", "Smelly", [[Interface\AddOns\LUI_Exte\media\statusbars\Smelly.tga]])
+Media:Register("statusbar", "Neal", [[Interface\AddOns\LUI_Exte\media\statusbars\Neal.blp]])
+Media:Register("statusbar", "RenaitreMinion", [[Interface\AddOns\LUI_Exte\media\statusbars\RenaitreMinion.tga]])
+Media:Register("statusbar", "Otravi", [[Interface\AddOns\LUI_Exte\media\statusbars\Otravi.tga]])
+Media:Register("statusbar", "Empty", [[Interface\AddOns\LUI_Exte\media\textures\blank.tga]])
 
 LUI.Media = {
-	["blank"] = [[Interface\AddOns\LUI\media\textures\blank.tga]],
-	["glowTex"] = [[Interface\AddOns\LUI\media\borders\glow.tga]],
+	["blank"] = [[Interface\AddOns\LUI_Exte\media\textures\blank.tga]],
+	["glowTex"] = [[Interface\AddOns\LUI_Exte\media\borders\glow.tga]],
 }
 
 LUI.Opposites = {
@@ -341,7 +341,8 @@ function LUI:LoadExtraModules()
 	for i=1, GetNumAddOns() do
 		local name, _, _, loadable = GetAddOnInfo(i)
 		local enabled = GetAddOnEnableState(name) > 0
-		if strfind(name, "LUI_") and enabled and loadable then
+		-- The load-on-demand LUI_Exte companions also match, but must only load when needed.
+		if strfind(name, "LUI_") and not strfind(name .. "_", "LUI_Exte_", 1, true) and enabled and loadable then
 			C_AddOns.LoadAddOn(i)
 		end
 	end
@@ -645,9 +646,13 @@ end
 ------------------------------------------------------
 
 function LUI:OnInitialize()
-	local previousProfileKeys = self.IsForever and _G.LUIDB and _G.LUIDB.profileKeys
+	-- Before AceDB opens LUI_ExteDB: a copy of the original LUI's settings replaces it.
+	self.settingsImported = self:TakeImportedSettings()
+	local isNew = _G.LUI_ExteDB == nil
+	local previousProfileKeys = self.IsForever and _G.LUI_ExteDB and _G.LUI_ExteDB.profileKeys
 	previousProfileKeys = previousProfileKeys and CopyTable(previousProfileKeys)
-	self.db = LibStub("AceDB-3.0"):New("LUIDB", LUI.defaults, true)
+	self.db = LibStub("AceDB-3.0"):New("LUI_ExteDB", LUI.defaults, true)
+	if isNew and self:CanImportSettings() then self.db.global.OfferSettingsImport = true end
 	self:InitializePlayerIdentity(previousProfileKeys)
 	self.showWelcomeOnLogin = next(self.db.global.luiconfig) == nil
 
@@ -671,7 +676,7 @@ function LUI:OnInitialize()
 	self.db.RegisterCallback(self, "OnProfileCopied", "Refresh")
 	self.db.RegisterCallback(self, "OnProfileReset", "Refresh")
 
-	self:RegisterChatCommand(addonname, "ChatCommand")
+	self:RegisterChatCommand("lui", "ChatCommand")
 
 	Media.RegisterCallback(self, "LibSharedMedia_Registered", function(_, mediaType, key)
 		if mediaType == "font" and key == db.General.DamageFont then
@@ -700,16 +705,20 @@ function LUI:OnEnable()
 	db_ = self.db.profile
 	self:SyncAddonVersion()
 	self:CheckUpdate()
-	if self.openOptionsOnLogin then
-		self.openOptionsOnLogin = nil
-		local showWelcome = self.showWelcomeOnLogin
-		self.showWelcomeOnLogin = nil
-		C_Timer.After(0, function()
-			if not LUI:IsEnabled() then return end
-			LUI:OpenOptions()
-			if showWelcome then LUI:ShowPopup("LUI_WELCOME") end
-		end)
+	if self.settingsImported then self:Print(L["Core_Import_Done"]) end
+
+	local openOptions, showWelcome = self.openOptionsOnLogin, self.showWelcomeOnLogin
+	self.openOptionsOnLogin, self.showWelcomeOnLogin = nil, nil
+	local function ShowFirstRun()
+		if not openOptions then return end
+		LUI:OpenOptions()
+		if showWelcome then LUI:ShowPopup("LUI_WELCOME") end
 	end
+	C_Timer.After(0, function()
+		if not LUI:IsEnabled() then return end
+		-- The welcome waits for the answer: after an import it is not needed.
+		if not LUI:OfferSettingsImport(ShowFirstRun) then ShowFirstRun() end
+	end)
 end
 
 function LUI:Refresh(dbEvent)

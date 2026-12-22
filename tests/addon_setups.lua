@@ -41,11 +41,11 @@ local function Environment(id)
         local f = assert(loadfile(file)); setfenv(f, env)(name, namespace)
     end
     function s:Load()
-        Load("api/diagnostics.lua", "LUI", lui)
-        Load("LUIOptions/CPanel.lua", "LUIOptions", opt)
-        Load("LUIOptions/SetupProfiles.lua", "LUIOptions", opt)
+        Load("api/diagnostics.lua", "LUI_Exte", lui)
+        Load("LUI_Exte_Options/CPanel.lua", "LUI_Exte_Options", opt)
+        Load("LUI_Exte_Options/SetupProfiles.lua", "LUI_Exte_Options", opt)
         local bars = id == "Bartender4" or id == "Dominos"
-        Load(bars and "LUIOptions/ActionBars.lua" or "LUIOptions/RaidFrames.lua", "LUIOptions", opt)
+        Load(bars and "LUI_Exte_Options/ActionBars.lua" or "LUI_Exte_Options/RaidFrames.lua", "LUI_Exte_Options", opt)
         self.button = opt.AddonSetup.args[bars and "ActionBars" or "RaidFrames"].args[id == "Bartender4" and "Bartender" or id]
     end
     function s:Apply() assert(type(self.button.confirm()) == "string"); self.button.func() end

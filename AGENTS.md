@@ -16,15 +16,16 @@ combat, auras, unit frames, protected frames or the TOC files.
 
 | Path | What it is |
 |---|---|
-| `LUI.toc` | Main addon manifest. **The file load order is defined here**, and every new `.lua`/`.xml` file must be added. |
+| `LUI_Exte.toc` | Main addon manifest. The installed addon folder is `LUI_Exte`; the internal AceAddon name and the Lua global stay `LUI`. The saved variable is `LUI_ExteDB`: `LUIDB` belongs to the original LUI and must never be written. **The file load order is defined here**, and every new `.lua`/`.xml` file must be added. |
 | `init.lua` | Creates the AceAddon object and sets the client flags `LUI.IsRetail`, `LUI.IsForever` and `LUI.UsesModernUI`. |
 | `LUI.lua`, `update.lua` | Core startup, DB setup, profile migrations. |
 | `api/` | Shared helpers: `modapi.lua` (ModuleMixin), `client.lua` (`LUI:HasClientFeature`), `backdrop.lua`, `outofcombatwrapper.lua`, `colors.lua`, `devapi.lua` (legacy, still used by Chat) … |
 | `api/oUF13/` | Embedded **upstream oUF 14.3.1**. The folder name is historical. Don't edit upstream files; put LUI fixes in `modules/unitframes/*_compat.lua`. |
 | `api/emmy/` | LuaLS/EmmyLua type annotations. Keep them; they are not dead code. |
 | `modules/<name>/` | Feature modules (artwork, bags, chat, expbars, infotext, merchant, micromenu, minimap, mirrorbar, raidmenu, tooltip, uielements, unitframes). |
-| `LUIOptions/` | Separate load-on-demand addon with all option pages (AceConfig). One file per module. |
-| `LUIDiagnostics/` | Optional load-on-demand debug-report addon. |
+| `LUI_Exte_Options/` | Separate load-on-demand addon with all option pages (AceConfig). One file per module. |
+| `LUI_Exte_Diagnostics/` | Optional load-on-demand debug-report addon. |
+| `LUI_Exte_Import/` | Small always-loaded addon that copies the original LUI's settings while LUI Exte is disabled. It must work without LUI, LUI Exte and Ace3. `api/settingsimport.lua` is its counterpart in LUI Exte. |
 | `locale/` | AceLocale files. `enUS.lua` is the base; other locales come from the CurseForge localization app. |
 | `scripts/` | Small standalone features (autoinvite, errorhider, …). |
 | `media/` | Textures, fonts and the embedded Masque skin `Masque_Darion`. |
@@ -45,7 +46,7 @@ module.enableButton = true
 module.defaults = { profile = { ... } }   -- becomes an AceDB namespace via LUI:RegisterModule
 ```
 
-- Options live in `LUIOptions/<Module>.lua`. They get the module with `Opt:GetLUIModule("<Name>")`, return early when
+- Options live in `LUI_Exte_Options/<Module>.lua`. They get the module with `Opt:GetLUIModule("<Name>")`, return early when
   `not module.registered`, and build tables with the `Opt:*` helpers (`Opt:Group`, `Opt:Toggle`, `Opt:Slider`, `Opt:Color` …).
 - Store numbers as numbers in the DB. Option inputs must not write strings into numeric fields.
 - Use the localized table `LUI.L` / `L["..."]` for user-facing strings. Only add new keys to `locale/enUS.lua`.
@@ -67,9 +68,10 @@ module.defaults = { profile = { ... } }   -- becomes an AceDB namespace via LUI:
    (`LUI:HasClientFeature(...)`, `type(C_Foo.Bar) == "function"`, `_G.SomeFrame ~= nil`) rather than version numbers.
    Forever lacks some Retail systems (e.g. Housing, Encounter Journal) and uses AceDB `db.keys.char/realm` for identity
    (see `api/client.lua`). Every change should work on both clients or be gated.
-5. **TOC.** All three TOCs (`LUI.toc`, `LUIOptions/LUIOptions.toc`, `LUIDiagnostics/LUIDiagnostics.toc`) declare
-   `## Interface: 120107, 16001`. When bumping for a new patch, update all three, together with `## Version`.
-6. **Embedded oUF stays unmodified.** Upgrades replace `api/oUF13` wholesale (and update the comment in `LUI.toc`).
+5. **TOC.** All four TOCs (`LUI_Exte.toc`, `LUI_Exte_Options/LUI_Exte_Options.toc`,
+   `LUI_Exte_Diagnostics/LUI_Exte_Diagnostics.toc`, `LUI_Exte_Import/LUI_Exte_Import.toc`) declare
+   `## Interface: 120107, 16001`. When bumping for a new patch, update all four, together with `## Version`.
+6. **Embedded oUF stays unmodified.** Upgrades replace `api/oUF13` wholesale (and update the comment in `LUI_Exte.toc`).
 
 ## Testing
 

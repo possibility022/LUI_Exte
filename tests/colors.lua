@@ -72,7 +72,7 @@ function lui:NewNamespace(module)
 end
 env.LUI = lui
 function lui:CreateFrameTexture() return Frame() end
-local function Load(path) setfenv(assert(loadfile(path)), env)("LUI", lui) end
+local function Load(path) setfenv(assert(loadfile(path)), env)("LUI_Exte", lui) end
 Load("api/modapi.lua")
 Load("api/colors.lua")
 local palette = modules.Colors
@@ -102,7 +102,7 @@ local sidebarFile = assert(io.open("modules/artwork/SidebarMixin.lua"))
 local sidebarSource = sidebarFile:read("*a"); sidebarFile:close()
 local prefix = sidebarSource:match("^(.-)function module:CreateNewSideBar")
 assert(prefix, "sidebar constructor marker")
-local SidebarMixin = setfenv(assert(loadstring(prefix .. "\nreturn SidebarMixin")), env)("LUI", lui)
+local SidebarMixin = setfenv(assert(loadstring(prefix .. "\nreturn SidebarMixin")), env)("LUI_Exte", lui)
 local sidebar = Frame()
 sidebar.name, sidebar.side = "Left", "Left"
 for _, name in ipairs({"Sbar", "Drawer", "DrawerButton", "DrawerButtonOpen", "BtnAnchor", "BtnAnchorOpen", "OpenAnim", "CloseAnim"}) do sidebar[name] = Frame() end

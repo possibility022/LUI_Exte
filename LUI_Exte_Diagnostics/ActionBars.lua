@@ -206,7 +206,7 @@ function D:ActionBarCommand(command)
 	elseif command == "" then
 		if not current then LUI:Print("LUI DEBUG: Start the action-bar trace with /luidrag start outside combat."); return end
 		if self:CaptureActionBars("manual failure marker", true) then
-			LUI:Print("LUI DEBUG: Failure state marked. Use /luidrag stop outside combat to save. Share LUIDiagnostics.lua and " .. self.TAINT_LOG_PATH .. ".")
+			LUI:Print("LUI DEBUG: Failure state marked. Use /luidrag stop outside combat to save. Share LUI_Exte_Diagnostics.lua and " .. self.TAINT_LOG_PATH .. ".")
 		else LUI:Print("LUI DEBUG: Snapshot failed; Blizzard taint.log and the other diagnostic records remain available.") end
 	else LUI:Print("LUI DEBUG: /luidrag start | /luidrag (mark failure) | /luidrag stop") end
 end

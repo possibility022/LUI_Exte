@@ -36,7 +36,7 @@ for _, forever in ipairs({false, true}) do
         elements[name] = {update = update, enable = enable, disable = disable}
     end
     local lui = {IsForever = forever, oUF = ouf, Media = {}, GetModule = function() return module end}
-    local function Load(path) setfenv(assert(loadfile(path)), env)("LUI", lui) end
+    local function Load(path) setfenv(assert(loadfile(path)), env)("LUI_Exte", lui) end
     Load("modules/unitframes/layout/layout.lua")
     for _, name in ipairs({"leaderindicator", "assistantindicator"}) do
         setfenv(assert(loadfile("api/oUF13/elements/"..name..".lua")), env)("oUF", {oUF = ouf})
@@ -151,7 +151,7 @@ do
     end
     env.GameTooltip_AddInstructionLine = function(frame, text) frame:AddLine(text) end
     local tooltip = Tooltip(1); env.GameTooltip = tooltip
-    setfenv(assert(loadfile("modules/tooltip/tooltip.lua")), env)("LUI", lui)
+    setfenv(assert(loadfile("modules/tooltip/tooltip.lua")), env)("LUI_Exte", lui)
     module.SetTooltips, module.SetStatusHealthBar = Noop, Noop
     module:OnEnable()
     local function Reset(kind)

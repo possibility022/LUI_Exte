@@ -1,7 +1,7 @@
 local _, D = ...
 _G.LUIDiagnostics = D
 D.VERSION = "0.1.6"
-D.SAVED_VARIABLES_PATH = "World of Warcraft\\<game folder>\\WTF\\Account\\<account folder>\\SavedVariables\\LUIDiagnostics.lua"
+D.SAVED_VARIABLES_PATH = "World of Warcraft\\<game folder>\\WTF\\Account\\<account folder>\\SavedVariables\\LUI_Exte_Diagnostics.lua"
 D.TAINT_LOG_PATH = "World of Warcraft/<game folder>/Logs/taint.log"
 D.MAX_SESSIONS, D.MAX_ERRORS, D.MAX_EVENTS = 3, 40, 60
 local frame = CreateFrame("Frame")
@@ -112,7 +112,7 @@ local function Environment()
 	local version, build, _, interface = GetBuildInfo()
 	local env = {
 		wow = Text(version), build = Text(build), interface = Text(interface),
-		lui = Text(Read(C_AddOns.GetAddOnMetadata, "LUI", "Version")),
+		lui = Text(Read(C_AddOns.GetAddOnMetadata, "LUI_Exte", "Version")),
 		diagnostics = D.VERSION, locale = Text(GetLocale()),
 		project = Text(WOW_PROJECT_ID), modules = Modules(), addons = {},
 		bugGrabber = Text(Read(C_AddOns.GetAddOnMetadata, "!BugGrabber", "Version")),

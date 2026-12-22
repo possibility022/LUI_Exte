@@ -34,7 +34,7 @@ The existing player, target, focus, pet, party, raid, boss, arena and main-tank 
 
 Cast-bar preview now has a separate Stop Preview button and stops automatically when it is no longer safe to keep the preview active.
 
-The working module settings were moved into `LUIOptions`. Numeric fields keep numeric database values, position settings use clearer direction labels, and disabled modules no longer leave empty option pages.
+The working module settings were moved into `LUI_Exte_Options`. Numeric fields keep numeric database values, position settings use clearer direction labels, and disabled modules no longer leave empty option pages.
 
 Profile export includes the selected Artwork theme and Unitframe layout. Imports are checked before replacing profile data, and Backup, Restore and Revert are available in the options and through slash commands.
 
@@ -59,7 +59,7 @@ Some old code still had to go:
 - The custom bank and reagent-bank handlers were disabled and not loaded.
 - Old third-party installers wrote directly into other addons' saved variables.
 - The old oUF prediction files duplicate functionality now owned by oUF 14.
-- The retired Unitframe option files duplicate the new `LUIOptions/Unitframes.lua` page.
+- The retired Unitframe option files duplicate the new `LUI_Exte_Options/Unitframes.lua` page.
 - The old setup, FAQ, ArtworkV3 and RaidDebuffs files were either unloaded or depended on APIs that no longer exist.
 
 These removals are about avoiding broken or duplicate runtime code. Documentation, editor helpers and working user options are not being treated as dead code anymore.

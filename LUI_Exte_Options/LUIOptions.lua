@@ -4,7 +4,9 @@
 -- ##### Setup and Locals #############################################################################################
 -- ####################################################################################################################
 
-local optName, Opt = ...
+local Opt = select(2, ...)
+-- Internal AceAddon/AceConfig name. It is not the folder name (LUI_Exte_Options).
+local optName = "LUIOptions"
 
 ---@class Opt: OptionMixin
 Opt = LibStub("AceAddon-3.0"):NewAddon(Opt, optName, "AceConsole-3.0", "AceEvent-3.0", "AceHook-3.0")
@@ -679,9 +681,9 @@ do
     local wowVersion = LUI.IsForever and "Forever" or "Retail"
     -- Break up the version string to avoid the curse packager converting it.
     if LUI.curseVersion == "@project".."-version@" then
-        titleName = format("%s %s %s (Dev)", wowVersion, titleName, GetAddOnMetadata("LUI", "Version"))
+        titleName = format("%s %s %s (Dev)", wowVersion, titleName, GetAddOnMetadata("LUI_Exte", "Version"))
     elseif not version or not alpha then
-        titleName = format("%s %s %s (Release)", wowVersion, titleName, GetAddOnMetadata("LUI", "Version"))
+        titleName = format("%s %s %s (Release)", wowVersion, titleName, GetAddOnMetadata("LUI_Exte", "Version"))
     else
         titleName = format("%s %s %s (Alpha %s)", wowVersion, titleName, version, alpha)
     end
@@ -977,7 +979,7 @@ local function GenerateProfileExport()
 	local payload = {
 		kind = PROFILE_EXPORT_KIND,
 		format = PROFILE_EXPORT_FORMAT,
-		addonVersion = GetAddOnMetadata("LUI", "Version"),
+		addonVersion = GetAddOnMetadata("LUI_Exte", "Version"),
 		profileName = profileName,
 		data = captured,
 		resources = CaptureProfileResources(captured),

@@ -7,7 +7,7 @@ local module = LUI:GetModule("Artwork")
 ---@class PanelMixin
 local PanelMixin = {}
 
-local LUI_TEX_DIR = "Interface\\AddOns\\LUI\\media\\textures\\"
+local LUI_TEX_DIR = "Interface\\AddOns\\LUI_Exte\\media\\textures\\"
 
 -- Table to keep info about preset textures.
 -- First four are tex coords (Left, Right, Up, Down)

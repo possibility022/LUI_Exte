@@ -76,7 +76,7 @@ end
 
 local ExpBars = Opt:CreateModuleOptions("Experience Bars", module)
 -- CreateModuleOptions inherits generic get/set functions from the profile table that
--- exists when LUIOptions loads. Override them here so the page always uses the active
+-- exists when LUI_Exte_Options loads. Override them here so the page always uses the active
 -- Experience Bars profile after profile changes, copies and resets.
 ExpBars.get = GetValue
 ExpBars.set = SetValue

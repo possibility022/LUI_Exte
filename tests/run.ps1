@@ -2,8 +2,8 @@
 #   tests\run.ps1                 run every tests\*.lua, then luacheck
 #   tests\run.ps1 bags colors     run only the named tests, then luacheck
 # Ace3 files for setup_profiles.lua and snippets.lua come from $env:ACE3_DIR, or else from the
-# installed LUI\libs folder of the Forever client (Foundry is skipped). They are copied flat into
-# a temp folder that is passed as arg 1 and deleted at the end.
+# installed LUI_Exte\libs (or the original LUI\libs) folder of the Forever client (Foundry is
+# skipped). They are copied flat into a temp folder that is passed as arg 1 and deleted at the end.
 # Exit code: 0 = everything passed, 1 = a test or luacheck failed.
 param([Parameter(ValueFromRemainingArguments = $true)][string[]]$Tests)
 
@@ -24,7 +24,11 @@ if (-not $luajit) { Write-Host 'luajit not found (expected in %LOCALAPPDATA%\Pro
 $luacheck = Find-Tool 'luacheck'
 
 $aceSource = $env:ACE3_DIR
-if (-not $aceSource) { $aceSource = 'D:\Battlenet\World of Warcraft\_forever_\Interface\AddOns\LUI\libs' }
+if (-not $aceSource) {
+	$addOns = 'D:\Battlenet\World of Warcraft\_forever_\Interface\AddOns'
+	$aceSource = Join-Path $addOns 'LUI_Exte\libs'
+	if (-not (Test-Path $aceSource)) { $aceSource = Join-Path $addOns 'LUI\libs' }
+}
 
 $failures = 0
 $aceFlat = Join-Path ([IO.Path]::GetTempPath()) ('lui-ace3-' + [guid]::NewGuid().ToString('N'))

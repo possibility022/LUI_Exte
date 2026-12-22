@@ -1,9 +1,10 @@
 ## Interface: 120107, 16001
 ## Version: 0.1.6-v2611
-## Title: LUI Diagnostics
+## Title: LUI Exte Diagnostics
 ## Author: LUI Team
-## Notes: Optional troubleshooting reports for LUI. Open LUI DEBUG in LUI options.
-## Dependencies: LUI
+## Notes: Optional troubleshooting reports for LUI Exte. Open LUI DEBUG in LUI options.
+## Dependencies: LUI_Exte
+## Group: LUI_Exte
 ## OptionalDeps: !BugGrabber
 ## LoadOnDemand: 1
 ## SavedVariables: LUIDiagnosticsDB

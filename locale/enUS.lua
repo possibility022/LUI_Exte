@@ -283,6 +283,11 @@ L["Core_OpenOptionsFail"] = "|cffFF0000Unable to open the options for the first 
 L["Core_Dev_RevertState_Format"] = "Reverted %s's installed state"
 L["Core_ModuleClickHint"] = "Left Click: Toggle between Enabled and Disabled.\nShift Click: Reset module's settings."
 L["Core_ModuleReset"] = "Settings have been reset."
+L["Core_Import_Offer"] = "The original LUI is installed. Do you want to copy its settings and profiles to LUI Exte?"
+L["Core_Import_Overwrite"] = "Copy the settings and profiles of the original LUI? They replace ALL current settings and profiles of LUI Exte. This cannot be undone."
+L["Core_Import_Steps"] = "The UI reloads and the original LUI starts for a moment. Click 'Copy settings' there, and the UI reloads again with LUI Exte. The settings of the original LUI are not changed."
+L["Core_Import_Done"] = "The settings and profiles of the original LUI have been copied."
+L["Core_Import_Unavailable"] = "Settings can only be imported when the original LUI is installed and LUI Exte Import is enabled in the AddOns list."
 
 -- API
 L["API_InputNumber"] = "Please input a number."

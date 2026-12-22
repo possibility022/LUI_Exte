@@ -8,8 +8,8 @@ local LUI = select(2, ...)
 ---@class LUI.Artwork : LUIModule
 local module = LUI:GetModule("Artwork")
 
-local TEX_DIR = [[Interface\AddOns\LUI\media\templates\v4\]]
-local OLD_DIR = [[Interface\AddOns\LUI\media\templates\v3\]]
+local TEX_DIR = [[Interface\AddOns\LUI_Exte\media\templates\v4\]]
+local OLD_DIR = [[Interface\AddOns\LUI_Exte\media\templates\v3\]]
 
 -- ####################################################################################################################
 -- ##### Module Functions #############################################################################################
