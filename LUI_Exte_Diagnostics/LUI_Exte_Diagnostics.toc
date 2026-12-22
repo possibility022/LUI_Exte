@@ -4,6 +4,7 @@
 ## Author: LUI Team
 ## Notes: Optional troubleshooting reports for LUI Exte. Open LUI DEBUG in LUI options.
 ## Dependencies: LUI_Exte
+## Group: LUI_Exte
 ## OptionalDeps: !BugGrabber
 ## LoadOnDemand: 1
 ## SavedVariables: LUIDiagnosticsDB

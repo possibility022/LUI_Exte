@@ -3,6 +3,7 @@
 ## Title: LUI Exte
 ## Author: Siku, Nitsah, Pahn
 ## Notes: User Interface Modification
+## Group: LUI_Exte
 ## SavedVariables: LUI_ExteDB
 ## OptionalDeps: LUI, LUI_Exte_Import, Masque, Masque_Darion, !ClassColors, Bartender4, Dominos
 ## X-oUF: oUF_LUI

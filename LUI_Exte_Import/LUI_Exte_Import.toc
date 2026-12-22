@@ -4,6 +4,7 @@
 ## Author: LUI Team
 ## Notes: Copies settings and profiles from the original LUI to LUI Exte. Does nothing until you ask for it.
 ## OptionalDeps: LUI
+## Group: LUI_Exte
 ## SavedVariables: LUI_ExteImportDB
 
 Import.lua
