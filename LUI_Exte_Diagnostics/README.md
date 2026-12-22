@@ -97,7 +97,7 @@ profiles, chat history, guild/friend rosters or raw Blizzard UI tables. Error
 messages or stack text may themselves include names: inspect before sharing.
 Forbidden frames and secret values are treated as unavailable/restricted.
 
-`LUIDB.global.Diagnostics` holds only activation/return-screen flags. The
+`LUI_ExteDB.global.Diagnostics` holds only activation/return-screen flags. The
 separate `LUIDiagnosticsDB` SavedVariable owns all diagnostic records.
 The recorder is load-on-demand; when disabled it is loaded only when opening
 the wizard or returning to the sharing screen, and has no capture listeners.

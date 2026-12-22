@@ -58,7 +58,7 @@ creates or switches profiles. Other profiles, root LUI settings, account-wide
 records and external addon profiles are excluded. Different characters using
 the same LUI profile continue to share its settings.
 
-One account-wide recovery slot, `LUIDB.global.LayoutSnippetBackup`, stores the
+One account-wide recovery slot, `LUI_ExteDB.global.LayoutSnippetBackup`, stores the
 previous selected sections and their profile name. A subsequent import replaces
 that slot. Restore is available only while that same profile is active.
 

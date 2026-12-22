@@ -3,6 +3,7 @@
 ## Title: LUI Exte Options
 ## Author: Siku, Nitsah, Pahn
 ## Notes: Options Menu for modern versions of LUI Exte.
+## Dependencies: LUI_Exte
 ## LoadOnDemand: 1
 ## X-Website: https://www.wowlui.com
 

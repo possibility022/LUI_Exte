@@ -24,15 +24,15 @@ The current Retail build has been modernized for the latest Blizzard UI systems 
 
 ## Installation
 
-This fork is installed by hand, in its own folders: `LUI_Exte`, `LUI_Exte_Options` and `LUI_Exte_Diagnostics`. **LUI Core** in the CurseForge app is the original addon; it uses the `LUI` folders and does not overwrite this version. The two can be installed side by side, but enable only one of them at a time. The source code does not include the libraries in `libs/`, so copy the ones from an installed LUI release.
+This fork is installed by hand, in its own folders: `LUI_Exte`, `LUI_Exte_Options`, `LUI_Exte_Diagnostics` and `LUI_Exte_Import`. **LUI Core** in the CurseForge app is the original addon; it uses the `LUI` folders and does not overwrite this version. The two can be installed side by side, but enable only one of them at a time. The source code does not include the libraries in `libs/`, so copy the ones from an installed LUI release.
 
 1. Exit World of Warcraft completely.
 2. Back up your `WTF` folder if you want an additional copy of your settings.
-3. When updating this fork, move `Interface/AddOns/LUI_Exte/libs` aside, then delete the existing `LUI_Exte`, `LUI_Exte_Options` and `LUI_Exte_Diagnostics` folders in `Interface/AddOns`. For a first installation, copy `libs` from an installed original LUI (`Interface/AddOns/LUI/libs`).
-4. Copy this repository into `World of Warcraft/_retail_/Interface/AddOns/LUI_Exte`, move its `LUI_Exte_Options` and `LUI_Exte_Diagnostics` folders up next to `LUI_Exte`, and put `libs` into `LUI_Exte`.
-5. Start World of Warcraft and enable LUI Exte and LUI Exte Options, and disable the original LUI. Keep LUI Exte Diagnostics enabled in the AddOns list if you want to use its guided diagnostic window; recording is activated separately inside the window.
+3. When updating this fork, move `Interface/AddOns/LUI_Exte/libs` aside, then delete the existing `LUI_Exte`, `LUI_Exte_Options`, `LUI_Exte_Diagnostics` and `LUI_Exte_Import` folders in `Interface/AddOns`. For a first installation, copy `libs` from an installed original LUI (`Interface/AddOns/LUI/libs`).
+4. Copy this repository into `World of Warcraft/_retail_/Interface/AddOns/LUI_Exte`, move its `LUI_Exte_Options`, `LUI_Exte_Diagnostics` and `LUI_Exte_Import` folders up next to `LUI_Exte`, and put `libs` into `LUI_Exte`.
+5. Start World of Warcraft and enable LUI Exte, LUI Exte Options and LUI Exte Import, and disable the original LUI. Keep LUI Exte Diagnostics enabled in the AddOns list if you want to use its guided diagnostic window; recording is activated separately inside the window.
 
-Settings from the original LUI, or from versions of this fork that used the `LUI` folder, are not picked up automatically, because the settings file is named after the folder: `LUI.lua` became `LUI_Exte.lua` in `WTF/Account/<account folder>/SavedVariables`.
+LUI Exte keeps its own settings, separate from the original LUI. On the first start it offers to copy the settings and profiles of the original LUI, if that addon is installed (it can stay disabled). The UI reloads, the original LUI runs for a moment, and after you click **Copy settings** the UI reloads again with LUI Exte. Use `/lui import` to do this later; it replaces all current LUI Exte settings. The settings of the original LUI are not changed. LUI Exte Import can be disabled afterwards.
 
 **Do not merge a new release into old LUI Exte addon folders.** A clean replacement prevents obsolete files from older versions from being loaded. Removing the addon folders does not remove your profiles; those are stored separately in the account's `WTF` folder.
 

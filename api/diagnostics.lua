@@ -1,5 +1,5 @@
 -- Always-available launcher. Only the on/off and return-screen flags live in
--- LUIDB; the separate load-on-demand addon owns every diagnostic record.
+-- LUI_ExteDB; the separate load-on-demand addon owns every diagnostic record.
 local _, LUI = ...
 local ADDON = "LUI_Exte_Diagnostics"
 

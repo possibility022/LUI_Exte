@@ -118,7 +118,7 @@ local coreFile = assert(io.open("LUI.lua"))
 local coreSource = coreFile:read("*a"); coreFile:close()
 local extraSource = coreSource:match("(function LUI:LoadExtraModules.-\nend)")
 assert(extraSource, "LoadExtraModules marker")
-local names = {"LUI_Exte", "LUI_Exte_Diagnostics", "LUI_Exte_Options", "LUI_Extension", "Other"}
+local names = {"LUI_Exte", "LUI_Exte_Diagnostics", "LUI_Exte_Import", "LUI_Exte_Options", "LUI_Extension", "Other"}
 local core, loadedNames = {}, {}
 setfenv(assert(loadstring(extraSource)), {
 	LUI = core, strfind = string.find,

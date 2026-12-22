@@ -3,8 +3,8 @@
 ## Title: LUI Exte
 ## Author: Siku, Nitsah, Pahn
 ## Notes: User Interface Modification
-## SavedVariables: LUIDB
-## OptionalDeps: Masque, Masque_Darion, !ClassColors, Bartender4, Dominos
+## SavedVariables: LUI_ExteDB
+## OptionalDeps: LUI, LUI_Exte_Import, Masque, Masque_Darion, !ClassColors, Bartender4, Dominos
 ## X-oUF: oUF_LUI
 
 ### Initialize Libs ###
@@ -49,6 +49,7 @@ api\restore.lua
 api\strings.lua
 LUI.lua
 api\diagnostics.lua
+api\settingsimport.lua
 update.lua
 
 ### Artwork ###

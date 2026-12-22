@@ -3,6 +3,7 @@ package-as: LUI_Exte
 move-folders:
   LUI_Exte/LUI_Exte_Options: LUI_Exte_Options
   LUI_Exte/LUI_Exte_Diagnostics: LUI_Exte_Diagnostics
+  LUI_Exte/LUI_Exte_Import: LUI_Exte_Import
 
 externals:
   libs/LibStub:

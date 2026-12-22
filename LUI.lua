@@ -646,9 +646,13 @@ end
 ------------------------------------------------------
 
 function LUI:OnInitialize()
-	local previousProfileKeys = self.IsForever and _G.LUIDB and _G.LUIDB.profileKeys
+	-- Before AceDB opens LUI_ExteDB: a copy of the original LUI's settings replaces it.
+	self.settingsImported = self:TakeImportedSettings()
+	local isNew = _G.LUI_ExteDB == nil
+	local previousProfileKeys = self.IsForever and _G.LUI_ExteDB and _G.LUI_ExteDB.profileKeys
 	previousProfileKeys = previousProfileKeys and CopyTable(previousProfileKeys)
-	self.db = LibStub("AceDB-3.0"):New("LUIDB", LUI.defaults, true)
+	self.db = LibStub("AceDB-3.0"):New("LUI_ExteDB", LUI.defaults, true)
+	if isNew and self:CanImportSettings() then self.db.global.OfferSettingsImport = true end
 	self:InitializePlayerIdentity(previousProfileKeys)
 	self.showWelcomeOnLogin = next(self.db.global.luiconfig) == nil
 
@@ -701,16 +705,20 @@ function LUI:OnEnable()
 	db_ = self.db.profile
 	self:SyncAddonVersion()
 	self:CheckUpdate()
-	if self.openOptionsOnLogin then
-		self.openOptionsOnLogin = nil
-		local showWelcome = self.showWelcomeOnLogin
-		self.showWelcomeOnLogin = nil
-		C_Timer.After(0, function()
-			if not LUI:IsEnabled() then return end
-			LUI:OpenOptions()
-			if showWelcome then LUI:ShowPopup("LUI_WELCOME") end
-		end)
+	if self.settingsImported then self:Print(L["Core_Import_Done"]) end
+
+	local openOptions, showWelcome = self.openOptionsOnLogin, self.showWelcomeOnLogin
+	self.openOptionsOnLogin, self.showWelcomeOnLogin = nil, nil
+	local function ShowFirstRun()
+		if not openOptions then return end
+		LUI:OpenOptions()
+		if showWelcome then LUI:ShowPopup("LUI_WELCOME") end
 	end
+	C_Timer.After(0, function()
+		if not LUI:IsEnabled() then return end
+		-- The welcome waits for the answer: after an import it is not needed.
+		if not LUI:OfferSettingsImport(ShowFirstRun) then ShowFirstRun() end
+	end)
 end
 
 function LUI:Refresh(dbEvent)

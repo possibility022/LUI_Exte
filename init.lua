@@ -1,6 +1,11 @@
 ---@type string
 local addonName, LUI = ...
 
+if LibStub("AceAddon-3.0"):GetAddon("LUI", true) then
+	-- The remaining files cannot load either. LUI_Exte_Import tells the user and offers to disable one of the two.
+	error("LUI Exte cannot run together with the original LUI. Disable one of them in the AddOns list.", 0)
+end
+
 ---@class LUIAddon : AceAddon, AceEvent-3.0, AceConsole-3.0, AceComm-3.0, AceHook-3.0
 ---@field db AceDBObject-3.0
 -- The internal AceAddon name stays "LUI"; the folder (addonName) is LUI_Exte.
@@ -25,6 +30,7 @@ LUI.cmdList = {
 	commands = {
 		["debug"] = "Debug",
 		["config"] = "OpenOptions",
+		["import"] = "ImportSettings",
 	},
 }
 

@@ -24,7 +24,9 @@ ignore = {
 -- Globals LUI owns: the addon object, saved variables and named frames.
 globals = {
 	"LUI",
-	"LUIDB",
+	"LUI_ExteDB",
+	"LUI_ExteImportDB",
+	"LUI_Exte_Import",
 	"LUIDiagnosticsDB",
 	"ChatAlphaAnchor",
 }
